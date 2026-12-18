@@ -14,6 +14,8 @@
 class Evento < ApplicationRecord
   include Datafilter
 
+  has_many :atleta_eventos, dependent: :destroy
+  has_many :atletas, through: :atleta_eventos
 
   # Permitir os atributos buscáveis pelo Ransack
   def self.ransackable_attributes(auth_object = nil)
