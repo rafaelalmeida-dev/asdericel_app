@@ -3,6 +3,11 @@
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
+## Documentação funcional
+
+- [Especificação funcional do Sistema ASD](docs/especificacao-sistema-asd.md)
+- [Tarefas de implementação do Sistema ASD](docs/tarefas-implementacao-sistema-asd.md)
+
 Things you may want to cover:
 
 * Ruby version
