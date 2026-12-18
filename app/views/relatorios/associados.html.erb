@@ -1,0 +1,33 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Relação geral de associados</h5>
+    <%= link_to "Exportar CSV", associados_relatorios_path(format: :csv, q: params[:q]),
+      class: "btn btn-success" %>
+  </div>
+  <div class="card-header">
+    <%= search_form_for @q, url: associados_relatorios_path, html: { class: "row g-2" } do |f| %>
+      <div class="col-md-4">
+        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control",
+          placeholder: "Nome ou CPF" %>
+      </div>
+      <div class="col-md-auto">
+        <%= f.submit "Filtrar", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+  <div class="card-body table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead><tr><th>Nome</th><th>CPF</th><th>Tipo</th><th>WhatsApp</th><th>Estado civil</th><th>Cadastro</th><th>Situação</th></tr></thead>
+      <tbody>
+        <% @associados.each do |associado| %>
+          <tr>
+            <td><%= associado.pessoa.nome %></td><td><%= associado.pessoa.cpf %></td>
+            <td><%= associado.tipo_socio %></td><td><%= associado.whatsapp %></td>
+            <td><%= associado.pessoa.estado_civil %></td><td><%= l(associado.data_cadastro) if associado.data_cadastro %></td>
+            <td><%= associado.ativo? ? "Ativo" : "Inativo" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

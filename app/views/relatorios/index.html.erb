@@ -1,0 +1,20 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5>Relação geral de associados</h5>
+        <p>Lista com tipo de sócio, WhatsApp, estado civil e situação.</p>
+        <%= link_to "Abrir relatório", associados_relatorios_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5>Atletas e técnicos por categoria</h5>
+        <p>Lista os vínculos por modalidade, categoria e função.</p>
+        <%= link_to "Abrir relatório", atletas_tecnicos_relatorios_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+</div>

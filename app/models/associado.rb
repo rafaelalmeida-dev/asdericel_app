@@ -13,8 +13,24 @@
 class Associado < ApplicationRecord
   include Datafilter
 
-  belongs_to :pessoa  
+  TIPOS_SOCIO = [
+    "Sócio fundador",
+    "Sócio efetivo",
+    "Sócio contribuinte",
+    "Sócio honorário"
+  ].freeze
+
+  belongs_to :pessoa
   accepts_nested_attributes_for :pessoa
+
+  validates :tipo_socio, inclusion: { in: TIPOS_SOCIO }, allow_blank: true
+  validates :whatsapp, length: { maximum: 30 }, allow_blank: true
+
+  before_validation :preencher_data_cadastro
+
+  def preencher_data_cadastro
+    self.data_cadastro ||= Date.current
+  end
 
   # Permitir os atributos buscáveis pelo Ransack
   def self.ransackable_attributes(auth_object = nil)
@@ -24,6 +40,10 @@ class Associado < ApplicationRecord
       email
       instagram
       observacao
+      tipo_socio
+      whatsapp
+      data_cadastro
+      ativo
     ]
   end
 

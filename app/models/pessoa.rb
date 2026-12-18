@@ -23,6 +23,7 @@ class Pessoa < ApplicationRecord
   include Datafilter
 
   has_one :associado
+  has_many :vinculos, dependent: :restrict_with_error
 
   belongs_to :sexo
   belongs_to :estado_civil, class_name: 'EstadoCivil'

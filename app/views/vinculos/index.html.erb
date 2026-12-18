@@ -1,0 +1,50 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Gerenciamento de Vínculos</h5>
+    <%= link_to "Novo vínculo", new_vinculo_path, class: "btn btn-primary" %>
+  </div>
+  <div class="card-header">
+    <%= search_form_for @q, html: { class: "row g-2" }, url: vinculos_path do |f| %>
+      <div class="col-md-4">
+        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control",
+          placeholder: "Pesquisar por nome ou CPF" %>
+      </div>
+      <div class="col-md-auto">
+        <%= f.submit "Pesquisar", class: "btn btn-primary" %>
+        <%= link_to "Limpar", vinculos_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+  <div class="card-body table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Pessoa</th>
+          <th>Modalidade</th>
+          <th>Categoria</th>
+          <th>Função</th>
+          <th>Situação</th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @vinculos.each do |vinculo| %>
+          <tr>
+            <td><%= vinculo.pessoa.nome %></td>
+            <td><%= vinculo.modalidade %></td>
+            <td><%= vinculo.categoria %></td>
+            <td><%= vinculo.funcao %></td>
+            <td><%= vinculo.ativo? ? "Ativo" : "Inativo" %></td>
+            <td class="text-center">
+              <%= link_to "Editar", edit_vinculo_path(vinculo), class: "btn btn-sm btn-outline-primary" %>
+              <%= button_to "Desativar", vinculo_path(vinculo), method: :delete,
+                class: "btn btn-sm btn-outline-danger d-inline",
+                form: { class: "d-inline", data: { turbo_confirm: "Desativar este vínculo?" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer"><%= pagy_navigation(@pagy) %></div>
+</div>

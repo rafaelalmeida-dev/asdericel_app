@@ -1,5 +1,16 @@
 # Tarefas de implementação — Sistema ASD
 
+## Status desta implementação
+
+Implementadas nesta etapa:
+
+- Migração dos campos de associados: tipo de sócio, WhatsApp, data de cadastro e situação.
+- Modelo e telas de Gerenciamento de Vínculos.
+- Ficha imprimível do atleta.
+- Relatórios HTML e exportação CSV.
+- Dados referenciais iniciais de perfis, Estado Civil e funções.
+- Opção de visualizar senha nos formulários de usuário.
+
 ## 1. Usuários e permissões
 
 - [ ] Criar os perfis Administrador, Coordenador/Técnico e Externo.

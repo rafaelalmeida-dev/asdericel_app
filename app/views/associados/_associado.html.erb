@@ -42,6 +42,19 @@
   </div>
 <% end %>
 <div class="row">
+  <div class="col-md-4">
+    <%= f.input :tipo_socio, collection: Associado::TIPOS_SOCIO,
+      include_blank: "Selecione", required: false %>
+  </div>
+  <div class="col-md-4">
+    <%= f.input :whatsapp, input_html: { class: "telefone", placeholder: "(00) 00000-0000" } %>
+  </div>
+  <div class="col-md-4">
+    <%= f.input :data_cadastro, as: :string, input_html: { class: "data" } %>
+  </div>
+  <div class="col-md-4">
+    <%= f.input :ativo, as: :boolean, label: "Cadastro ativo" %>
+  </div>
   <div class="col-3">
     <%= f.input :celular, wrapper: :vertical_form ,input_html: { class: "keyup telefone", placeholder: "celular",disabled: local_assigns[:disabled] } %>
   </div>

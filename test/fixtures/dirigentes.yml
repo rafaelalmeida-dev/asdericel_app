@@ -3,11 +3,9 @@
 one:
   cref: MyString
   pessoa: one
-  modalidade: one
   federacao: one
 
 two:
   cref: MyString
   pessoa: two
-  modalidade: two
   federacao: two

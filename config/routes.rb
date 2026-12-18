@@ -1,11 +1,22 @@
 Rails.application.routes.draw do
+  resources :vinculos
+  resources :relatorios, only: [ :index ] do
+    collection do
+      get :associados
+      get :atletas_tecnicos
+    end
+  end
   resources :noticias
   resources :responsaveis
   resources :estados_civis
   resources :funcoes
   resources :dirigentes
   resources :modalidades
-  resources :atletas
+  resources :atletas do
+    member do
+      get :ficha
+    end
+  end
   resources :calcas
   resources :camisas
   resources :associados

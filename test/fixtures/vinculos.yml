@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  pessoa: one
+  modalidade: one
+  categoria: one
+  sexo: one
+  funcao: one
+  federacao: one
+  numero_federado: MyString
+  data_inicio: 2026-12-18
+  data_fim: 2026-12-18
+  ativo: false
+  deleted_at: 2026-12-18 14:55:59
+  created_by: MyString
+  updated_by: MyString
+
+two:
+  pessoa: two
+  modalidade: two
+  categoria: two
+  sexo: two
+  funcao: two
+  federacao: two
+  numero_federado: MyString
+  data_inicio: 2026-12-18
+  data_fim: 2026-12-18
+  ativo: false
+  deleted_at: 2026-12-18 14:55:59
+  created_by: MyString
+  updated_by: MyString

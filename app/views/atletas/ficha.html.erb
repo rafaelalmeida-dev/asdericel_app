@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Ficha do atleta - <%= @atleta.pessoa.nome %></title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #111; margin: 32px; }
+      .cabecalho { border-bottom: 2px solid #1a3a7d; padding-bottom: 12px; margin-bottom: 24px; }
+      .cabecalho h1 { color: #1a3a7d; margin: 0 0 6px; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+      .campo { border-bottom: 1px solid #bbb; min-height: 34px; padding: 4px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+      th, td { border: 1px solid #777; padding: 8px; text-align: left; }
+      .assinatura { margin-top: 55px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+      .linha { border-top: 1px solid #111; padding-top: 6px; text-align: center; }
+      .acoes { margin-bottom: 16px; }
+      @media print {
+        .acoes { display: none; }
+        body { margin: 12mm; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="acoes">
+      <button type="button" onclick="window.print()">Imprimir / salvar em PDF</button>
+    </div>
+    <header class="cabecalho">
+      <h1>Ficha do atleta</h1>
+      <div>Emissão: <%= l(Date.current) %></div>
+    </header>
+    <section class="grid">
+      <div class="campo"><strong>Nome:</strong> <%= @atleta.pessoa.nome %></div>
+      <div class="campo"><strong>Nome social:</strong> <%= @atleta.pessoa.nomesocial %></div>
+      <div class="campo"><strong>CPF:</strong> <%= @atleta.pessoa.cpf %></div>
+      <div class="campo"><strong>Data de nascimento:</strong> <%= l(@atleta.pessoa.datanascimento) if @atleta.pessoa.datanascimento %></div>
+      <div class="campo"><strong>Sexo:</strong> <%= @atleta.pessoa.sexo %></div>
+      <div class="campo"><strong>Estado civil:</strong> <%= @atleta.pessoa.estado_civil %></div>
+      <div class="campo"><strong>Número SUS:</strong> <%= @atleta.numeroSus %></div>
+      <div class="campo"><strong>Mãe:</strong> <%= @atleta.pessoa.mae %></div>
+    </section>
+    <h2>Vínculos esportivos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Modalidade</th><th>Categoria</th><th>Função</th>
+          <th>Federação</th><th>Número federado</th><th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @vinculos.each do |vinculo| %>
+          <tr>
+            <td><%= vinculo.modalidade %></td>
+            <td><%= vinculo.categoria %></td>
+            <td><%= vinculo.funcao %></td>
+            <td><%= vinculo.federacao %></td>
+            <td><%= vinculo.numero_federado %></td>
+            <td><%= vinculo.ativo? ? "Ativo" : "Inativo" %></td>
+          </tr>
+        <% end %>
+        <% if @vinculos.empty? %>
+          <tr><td colspan="6">Nenhum vínculo cadastrado.</td></tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="assinatura">
+      <div class="linha">Assinatura do atleta</div>
+      <div class="linha">Responsável / entidade</div>
+    </div>
+  </body>
+</html>

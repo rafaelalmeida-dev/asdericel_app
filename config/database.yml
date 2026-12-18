@@ -11,6 +11,14 @@ development:
   host: <%= ENV['PGHOST'] %>
   port: <%= ENV['PGPORT'] %>
 
+test:
+  <<: *default
+  database: <%= ENV.fetch('PGDATABASE_TEST') { 'asdericel_test' } %>
+  username: <%= ENV['PGUSER'] %>
+  password: <%= ENV['PGPASSWORD'] %>
+  host: <%= ENV['PGHOST'] %>
+  port: <%= ENV['PGPORT'] %>
+
 production:
   <<: *default
   database: <%= ENV['PGDATABASE_PRODUCTION'] %>

@@ -27,6 +27,10 @@
         <%= f.input :password_confirmation,
                 required: false,
                 input_html: { autocomplete: "new-password" } %>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="toggle-password-user">
+          <label class="form-check-label" for="toggle-password-user">Visualizar senha</label>
+        </div>
       </div>
       <div class="form-actions">
         <%= link_to "Voltar", :back, class: "btn btn-outline-secondary" %>
@@ -35,3 +39,15 @@
     </div>
   </div>
 <% end %>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkbox = document.querySelector("#toggle-password-user");
+    if (!checkbox) return;
+
+    checkbox.addEventListener("change", function () {
+      document.querySelectorAll("input[type='password']").forEach(function (input) {
+        input.type = checkbox.checked ? "text" : "password";
+      });
+    });
+  });
+</script>

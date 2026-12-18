@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_01_17_132526) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_18_185559) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -53,7 +53,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_01_17_132526) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "tipo_socio"
+    t.string "whatsapp"
+    t.date "data_cadastro"
+    t.boolean "ativo", default: true, null: false
+    t.index ["data_cadastro"], name: "index_associados_on_data_cadastro"
     t.index ["pessoa_id"], name: "index_associados_on_pessoa_id"
+    t.index ["tipo_socio"], name: "index_associados_on_tipo_socio"
   end
 
   create_table "atleta_equipes", force: :cascade do |t|
@@ -371,6 +377,32 @@ ActiveRecord::Schema[7.2].define(version: 2026_01_17_132526) do
     t.index ["role_id"], name: "index_users_on_role_id"
   end
 
+  create_table "vinculos", force: :cascade do |t|
+    t.bigint "pessoa_id", null: false
+    t.bigint "modalidade_id", null: false
+    t.bigint "categoria_id", null: false
+    t.bigint "sexo_id"
+    t.bigint "funcao_id", null: false
+    t.bigint "federacao_id"
+    t.string "numero_federado"
+    t.date "data_inicio"
+    t.date "data_fim"
+    t.boolean "ativo", default: true, null: false
+    t.string "created_by"
+    t.string "updated_by"
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ativo"], name: "index_vinculos_on_ativo"
+    t.index ["categoria_id"], name: "index_vinculos_on_categoria_id"
+    t.index ["deleted_at"], name: "index_vinculos_on_deleted_at"
+    t.index ["federacao_id"], name: "index_vinculos_on_federacao_id"
+    t.index ["funcao_id"], name: "index_vinculos_on_funcao_id"
+    t.index ["modalidade_id"], name: "index_vinculos_on_modalidade_id"
+    t.index ["pessoa_id"], name: "index_vinculos_on_pessoa_id"
+    t.index ["sexo_id"], name: "index_vinculos_on_sexo_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "associados", "pessoas"
@@ -399,4 +431,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_01_17_132526) do
   add_foreign_key "pessoas", "sexos"
   add_foreign_key "responsaveis", "parentescos"
   add_foreign_key "users", "roles"
+  add_foreign_key "vinculos", "categorias"
+  add_foreign_key "vinculos", "federacoes"
+  add_foreign_key "vinculos", "funcoes"
+  add_foreign_key "vinculos", "modalidades"
+  add_foreign_key "vinculos", "pessoas"
+  add_foreign_key "vinculos", "sexos"
 end

@@ -12,11 +12,8 @@ one:
   orgaoemissor: MyString
   dataexpedicao: 2025-09-19
   passaporte: MyString
-  profissao: MyString
   sexo: one
-  estadocivil: one
-  ensino: one
-  funcao: one
+  estado_civil: one
 
 two:
   nome: MyString
@@ -30,8 +27,5 @@ two:
   orgaoemissor: MyString
   dataexpedicao: 2025-09-19
   passaporte: MyString
-  profissao: MyString
   sexo: two
-  estadocivil: two
-  ensino: two
-  funcao: two
+  estado_civil: two

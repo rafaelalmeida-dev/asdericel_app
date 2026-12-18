@@ -20,6 +20,9 @@
             <th><%= sort_link(@q, :nome, t("activerecord.attributes.associado.pessoa.nome")) %></th>
             <th><%= sort_link(@q, :cpf, t("activerecord.attributes.associado.pessoa.cpf")) %></th>
             <th><%= sort_link(@q, :datanascimento, t("activerecord.attributes.associado.pessoa.datanascimento")) %></th>
+            <th><%= sort_link(@q, :tipo_socio, "Tipo de sócio") %></th>
+            <th><%= sort_link(@q, :whatsapp, "WhatsApp") %></th>
+            <th><%= sort_link(@q, :ativo, "Situação") %></th>
           </tr>
         </thead>
         <tbody>
@@ -45,6 +48,9 @@
               <td><%= associado.pessoa.nome %></td>
               <td><%= associado.pessoa.cpf %></td>
               <td><%= associado.pessoa.datanascimento%></td>
+              <td><%= associado.tipo_socio %></td>
+              <td><%= associado.whatsapp %></td>
+              <td><%= associado.ativo? ? "Ativo" : "Inativo" %></td>
             </tr>
           <% end %>
         </tbody>

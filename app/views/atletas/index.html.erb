@@ -43,6 +43,8 @@
                   <div class="dropdown-menu">
                     <div class="dropdown-header"><%= t("common.table_dropdown_options") %></div>
                     <%= link_to content_tag(:i, "", class: "ph ph-eye me-2") + t("common.actions.show"), atleta_path(atleta), class: "dropdown-item" %>
+                    <%= link_to content_tag(:i, "", class: "ph ph-printer me-2") + "Gerar ficha", ficha_atleta_path(atleta),
+                      class: "dropdown-item", target: "_blank", rel: "noopener" %>
                     <%= link_to content_tag(:i, "", class: "ph ph-pen me-2") + t("common.actions.edit"), edit_atleta_path(atleta), class: "dropdown-item" %>
                     <%= form_for atleta, method: :delete do |f| %>
                       <button class="dropdown-item hand-pointer" data-confirm-delete="<%= atleta_path(atleta) %>" data-csrf-token="<%= form_authenticity_token %>">

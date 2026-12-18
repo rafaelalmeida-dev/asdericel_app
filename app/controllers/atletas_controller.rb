@@ -1,5 +1,5 @@
 class AtletasController < ApplicationController
-  before_action :set_atleta, only: %i[show edit update destroy]
+  before_action :set_atleta, only: %i[show edit update destroy ficha]
 
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Atletas", :atletas_path
@@ -78,6 +78,12 @@ class AtletasController < ApplicationController
       redirect_to atletas_url, notice: t("messages.deleted_successfully")
     else
       redirect_to atletas_url, alert: t("messages.delete_failed_due_to_dependencies")
+    end
+
+    def ficha
+      @vinculos = Vinculo.includes(:modalidade, :categoria, :sexo, :funcao, :federacao)
+        .where(pessoa_id: @atleta.pessoa_id)
+      render :ficha, layout: false
     end
   end
 
