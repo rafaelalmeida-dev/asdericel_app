@@ -20,7 +20,7 @@
     <%= f.input :imagem, wrapper: :vertical_form, label: "URL da Imagem (opcional)", input_html: { class: "keyup", placeholder: "URL alternativa", disabled: local_assigns[:disabled] } %>
   </div>
   <div class="col-6">
-    <%= f.input :data_publicacao, as: :string, wrapper: :vertical_form, input_html: { class: "keyup", placeholder: "data_publicacao", disabled: local_assigns[:disabled] } %>
+    <%= f.input :data_publicacao, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] } %>
     </div>
   <div class="col-6">
     <%= f.input :destaque, wrapper: :vertical_form, as: :boolean, input_html: { disabled: local_assigns[:disabled] } %>

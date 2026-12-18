@@ -79,12 +79,12 @@ class AtletasController < ApplicationController
     else
       redirect_to atletas_url, alert: t("messages.delete_failed_due_to_dependencies")
     end
+  end
 
-    def ficha
-      @vinculos = Vinculo.includes(:modalidade, :categoria, :sexo, :funcao, :federacao)
-        .where(pessoa_id: @atleta.pessoa_id)
-      render :ficha, layout: false
-    end
+  def ficha
+    @vinculos = Vinculo.includes(:modalidade, :categoria, :sexo, :funcao, :federacao)
+      .where(pessoa_id: @atleta.pessoa_id)
+    render :ficha, layout: false
   end
 
   private
@@ -99,6 +99,6 @@ class AtletasController < ApplicationController
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Atleta.column_names.reject { |col| unpermitted.include?(col) }
     params.require(:atleta).permit(permitted.map(&:to_sym),
-    pessoa_attributes: [ :nome, :nomesocial, :nomeconhecido, :sexo_id, :estado_civil_id, :mae, :pai, :datanascimento, :cpf, :cinrg, :orgaoemissor, :dataexpedicao, :passaporte ])
+    pessoa_attributes: [ :nome, :nomesocial, :sexo_id, :estado_civil_id, :mae, :pai, :datanascimento, :cpf, :cinrg, :orgaoemissor, :dataexpedicao, :passaporte ])
   end
 end

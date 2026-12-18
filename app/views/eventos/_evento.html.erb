@@ -26,13 +26,13 @@
 
   <div class="col-12">
   
-    <%= f.input :datainicio, as: :tel, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "datainicio",disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :datainicio, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] || false } %>
   
   </div>
 
   <div class="col-12">
   
-    <%= f.input :datafim, as: :tel, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "datafim",disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :datafim, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] || false } %>
   
   </div>
 

@@ -6,9 +6,6 @@
     <div class="col-6">
       <%= pf.input :nomesocial, input_html: { disabled: local_assigns[:disabled] } %>
     </div>
-    <div class="col-6">
-      <%= pf.input :nomeconhecido ,input_html: {  placeholder: "Nome conhecido na Modalidade", disabled: local_assigns[:disabled] }%>
-    </div>
     <div class="col-3">
       <%= pf.association :sexo, input_html: {  class: "select2", disabled: local_assigns[:disabled] } %>
     </div>
@@ -23,7 +20,7 @@
       <%= pf.input :pai, input_html: { disabled: local_assigns[:disabled] }%>
     </div>
     <div class="col-3">
-      <%= pf.input :datanascimento,as: :tel, input_html: { class: "data" , disabled: local_assigns[:disabled]} %>
+      <%= pf.input :datanascimento, as: :string, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled]} %>
     </div>
     <div class="col-3">
       <%= pf.input :cpf, input_html: { class: "cpf" , disabled: local_assigns[:disabled]}%>
@@ -35,7 +32,7 @@
       <%= pf.input :orgaoemissor, input_html: { disabled: local_assigns[:disabled] } %>
     </div>
     <div class="col-3">
-      <%= pf.input :dataexpedicao,as: :tel,input_html: { class: "data", disabled: local_assigns[:disabled]} %>
+      <%= pf.input :dataexpedicao, as: :string, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled]} %>
     </div>
     <div class="col-3">
       <%= pf.input :passaporte, input_html: { disabled: local_assigns[:disabled] } %>

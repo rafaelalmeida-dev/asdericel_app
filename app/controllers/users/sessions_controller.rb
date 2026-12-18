@@ -13,6 +13,13 @@ class Users::SessionsController < Devise::SessionsController
   end
 
   def create
+    identifier = params.dig(:user, :login).presence || params.dig(:user, :cpf).presence
+
+    if identifier.present?
+      params[:user][:cpf] = identifier
+      params[:user].delete(:login)
+    end
+
     super
   end
 

@@ -1,7 +1,7 @@
 <div class="row g-3">
   <div class="col-md-6">
-    <%= f.association :pessoa, label: "Pessoa", label_method: :nome, required: true,
-      input_html: { class: "select2" } %>
+    <%= f.association :pessoa, label: "Pessoa", label_method: :to_s, required: true,
+      input_html: { class: "select2", data: { placeholder: "Pesquisar por nome ou CPF" } } %>
   </div>
   <div class="col-md-6">
     <%= f.association :modalidade, required: true, input_html: { class: "select2" } %>
@@ -22,10 +22,10 @@
     <%= f.input :numero_federado, label: "Número federado" %>
   </div>
   <div class="col-md-4">
-    <%= f.input :data_inicio, as: :string, input_html: { class: "data" } %>
+    <%= f.input :data_inicio, as: :string, input_html: { type: "date", class: "form-control" } %>
   </div>
   <div class="col-md-4">
-    <%= f.input :data_fim, as: :string, input_html: { class: "data" } %>
+    <%= f.input :data_fim, as: :string, input_html: { type: "date", class: "form-control" } %>
   </div>
   <div class="col-md-4 d-flex align-items-center">
     <%= f.input :ativo, as: :boolean, label: "Vínculo ativo" %>

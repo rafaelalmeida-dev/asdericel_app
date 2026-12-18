@@ -22,7 +22,7 @@
       <%= pf.input :pai %>
     </div>
     <div class="col-3">
-      <%= pf.input :datanascimento,as: :tel, input_html: { class: "data"} %>
+      <%= pf.input :datanascimento, as: :string, input_html: { type: "date", class: "form-control"} %>
     </div>
     <div class="col-3">
       <%= pf.input :cpf, input_html: { class: "cpf"}%>
@@ -34,7 +34,7 @@
       <%= pf.input :orgaoemissor %>
     </div>
     <div class="col-3">
-      <%= pf.input :dataexpedicao,as: :tel,input_html: { class: "data"} %>
+      <%= pf.input :dataexpedicao, as: :string, input_html: { type: "date", class: "form-control"} %>
     </div>
     <div class="col-3">
       <%= pf.input :passaporte %>

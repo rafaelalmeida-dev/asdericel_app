@@ -59,6 +59,6 @@ class Pessoa < ApplicationRecord
     ]
   end
   def to_s
-    nome
+    cpf.present? ? "#{nome} - #{cpf}" : nome
   end
 end

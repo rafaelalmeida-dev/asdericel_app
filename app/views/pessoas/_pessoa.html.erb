@@ -32,7 +32,7 @@
 
   <div class="col-12">
   
-    <%= f.input :datanascimento, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "datanascimento",disabled: local_assigns[:disabled] } %>
+    <%= f.input :datanascimento, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] } %>
   
   </div>
 
@@ -56,7 +56,7 @@
 
   <div class="col-12">
   
-    <%= f.input :dataexpedicao, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "dataexpedicao",disabled: local_assigns[:disabled] } %>
+    <%= f.input :dataexpedicao, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] } %>
   
   </div>
 
