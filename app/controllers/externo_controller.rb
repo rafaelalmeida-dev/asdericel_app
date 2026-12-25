@@ -1,4 +1,5 @@
 class ExternoController < ApplicationController
+  skip_before_action :authorize_system_access!
   layout 'minimal_externa'
 
   def club_history; end

@@ -1,4 +1,5 @@
 class NoticiasController < ApplicationController
+  skip_before_action :authorize_system_access!, only: %i[index_publico show_publico]
   before_action :set_noticia, only: %i[show edit update destroy]
 
   add_breadcrumb "Home", :root_path

@@ -61,7 +61,7 @@ class AssociadosController < ApplicationController
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Associado.column_names.reject { |col| unpermitted.include?(col) }
     params.require(:associado).permit(permitted.map(&:to_sym),
-    pessoa_attributes: [:nome, :nomesocial, :nomeconhecido, :pai, :mae, :cpf, 
-    :datanascimento, :sexo_id, :estadocivil_id])
+      pessoa_attributes: %i[id nome nomesocial nomeconhecido pai mae cpf datanascimento sexo_id estado_civil_id
+        cinrg orgaoemissor dataexpedicao passaporte])
   end
 end

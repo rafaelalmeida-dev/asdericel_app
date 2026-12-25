@@ -18,7 +18,8 @@
       <div class="form-inputs">
         <%= f.input :nome, required: true, autofocus: true %>
         <%= f.input :email, required: true, autofocus: true %>
-        <%= f.input :role_id, collection: Role.all, required: true, prompt: "Selecione um cargo", input_html: { class: "form-select" } %>
+        <%= f.input :role_id, label: "Tipo", collection: Role.account_types, label_method: :type_label,
+          required: true, prompt: "Selecione um tipo", input_html: { class: "form-select" } %>
         <%= f.input :cpf, required: true, autofocus: true, input_html: { disabled: true } %>
         <%= f.input :password,
                 hint: "Deixe em branco se não quiser alterar",

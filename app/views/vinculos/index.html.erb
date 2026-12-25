@@ -23,6 +23,8 @@
           <th>Modalidade</th>
           <th>Categoria</th>
           <th>Função</th>
+          <th>Data de início</th>
+          <th>Data de fim</th>
           <th>Situação</th>
           <th class="text-center">Ações</th>
         </tr>
@@ -34,12 +36,14 @@
             <td><%= vinculo.modalidade %></td>
             <td><%= vinculo.categoria %></td>
             <td><%= vinculo.funcao %></td>
+            <td><%= l(vinculo.data_inicio) if vinculo.data_inicio %></td>
+            <td><%= l(vinculo.data_fim) if vinculo.data_fim %></td>
             <td><%= vinculo.ativo? ? "Ativo" : "Inativo" %></td>
             <td class="text-center">
               <%= link_to "Editar", edit_vinculo_path(vinculo), class: "btn btn-sm btn-outline-primary" %>
               <%= button_to "Desativar", vinculo_path(vinculo), method: :delete,
                 class: "btn btn-sm btn-outline-danger d-inline",
-                form: { class: "d-inline", data: { turbo_confirm: "Desativar este vínculo?" } } %>
+                form: { class: "d-inline", data: { turbo_confirm: "Desativar este vínculo?" } } if vinculo.ativo? %>
             </td>
           </tr>
         <% end %>

@@ -13,11 +13,11 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "dirigente", f: f %>
-        <%= link_to t("common.back"), dirigentes_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>    
+      <fieldset disabled>
+        <%= render "dirigente", f: f, disabled: true %>
+      </fieldset>
+      <%= link_to t("common.back"), dirigentes_path, class: "btn btn-outline-secondary" %>
+      <%= link_to "Vínculos de modalidades", vinculos_path, class: "btn btn-primary" %>
     </div>
   </div>
 <% end %>

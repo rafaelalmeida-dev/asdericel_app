@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   resources :responsaveis
   resources :estados_civis
   resources :funcoes
-  resources :dirigentes
+  resources :dirigentes, only: %i[index show]
   resources :modalidades
   resources :atletas do
     member do

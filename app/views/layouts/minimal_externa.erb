@@ -4,8 +4,9 @@
     <title><%= content_for(:title) || "Asdericel App" %></title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= stylesheet_link_tag "/layout/assets/css/core.css?v=#{Time.now.to_i}",       "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= favicon_link_tag "Logo2024.png", type: "image/png" %>
+    <%= stylesheet_link_tag "application_bundle", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application_bundle", type: "module", "data-turbo-track": "reload" %>
   </head>
   <body>
     <%= render "shared/notice" %>
@@ -14,7 +15,5 @@
       <%= yield %>
     </div>
     <%= render "layouts/externo/footer" %>
-    <%= javascript_include_tag "/layout/assets/js/jquery/jquery.min.js" %>
-    <%= javascript_include_tag "/layout/assets/js/bootstrap.js" %>
   </body>
 </html>

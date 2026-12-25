@@ -29,7 +29,7 @@ class Associado < ApplicationRecord
   before_validation :preencher_data_cadastro
 
   def preencher_data_cadastro
-    self.data_cadastro ||= Date.current
+    self.data_cadastro ||= created_at&.to_date || Date.current
   end
 
   # Permitir os atributos buscáveis pelo Ransack

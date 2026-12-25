@@ -10,20 +10,17 @@ class AtletasController < ApplicationController
   end
 
   def show
-    @atleta.atleta_federacoes.build
     add_breadcrumb @atleta.id, atleta_path(@atleta)
   end
 
   def new
     @atleta = Atleta.new
-    @atleta.atleta_federacoes.build
     @federacoes = Federacao.all
     @atleta.build_pessoa
     add_breadcrumb t("common.actions.new"), new_atleta_path
   end
 
   def edit
-    @atleta.atleta_federacoes.build
     add_breadcrumb @atleta.id, atleta_path(@atleta)
     add_breadcrumb t("common.actions.edit"), edit_atleta_path(@atleta)
   end
@@ -31,16 +28,6 @@ class AtletasController < ApplicationController
   def create
     @atleta = Atleta.new(atleta_params)
     if @atleta.save
-      federacoes_params = params[:atleta][:federacoes]
-      if federacoes_params.present?
-        federacoes_params.each_value do |fed|
-          @atleta.atleta_federacoes.create(
-            federacao_id: fed[:federacao_id],
-            numero: fed[:numero]
-          )
-        end
-      end
-
       redirect_to atletas_path, notice: t("messages.created_successfully")
     else
       @federacoes = Federacao.all
@@ -49,23 +36,7 @@ class AtletasController < ApplicationController
   end
 
   def update
-    @atleta = Atleta.find(params[:id])
-
     if @atleta.update(atleta_params)
-      federacoes_params = params[:atleta][:federacoes]
-
-      # atualiza associações
-      @atleta.atleta_federacoes.destroy_all
-
-      if federacoes_params.present?
-        federacoes_params.each_value do |fed|
-          @atleta.atleta_federacoes.create(
-            federacao_id: fed[:federacao_id],
-            numero: fed[:numero]
-          )
-        end
-      end
-
       redirect_to atletas_path, notice: t("messages.updated_successfully")
     else
       @federacoes = Federacao.all
@@ -82,15 +53,23 @@ class AtletasController < ApplicationController
   end
 
   def ficha
-    @vinculos = Vinculo.includes(:modalidade, :categoria, :sexo, :funcao, :federacao)
+    expires_now
+    @vinculos = Vinculo.includes(:modalidade, :categoria, :funcao)
       .where(pessoa_id: @atleta.pessoa_id)
-    render :ficha, layout: false
+    @ficha = FichaAtleta.new(@atleta, @vinculos)
+    respond_to do |format|
+      format.html { render :ficha, layout: false }
+      format.pdf do
+        send_data @ficha.pdf, filename: "ficha-atleta-#{@atleta.id}.pdf",
+          type: "application/pdf", disposition: "attachment"
+      end
+    end
   end
 
   private
 
   def set_atleta
-    @atleta = Atleta.find_by(id: params[:id])
+    @atleta = Atleta.includes(atleta_federacoes: :federacao).find_by(id: params[:id])
     @federacoes = Federacao.all
     redirect_to atletas_path, alert: t("messages.not_found") unless @atleta
   end
@@ -99,6 +78,8 @@ class AtletasController < ApplicationController
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Atleta.column_names.reject { |col| unpermitted.include?(col) }
     params.require(:atleta).permit(permitted.map(&:to_sym),
-    pessoa_attributes: [ :nome, :nomesocial, :sexo_id, :estado_civil_id, :mae, :pai, :datanascimento, :cpf, :cinrg, :orgaoemissor, :dataexpedicao, :passaporte ])
+      pessoa_attributes: %i[id nome nomesocial sexo_id estado_civil_id mae pai datanascimento cpf cinrg
+        orgaoemissor dataexpedicao passaporte],
+      atleta_federacoes_attributes: %i[id federacao_id numero _destroy])
   end
 end

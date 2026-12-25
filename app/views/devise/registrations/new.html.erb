@@ -27,10 +27,11 @@
                 autofocus: true,
                 input_html: { autocomplete: "cpf" }%>
         <%= f.input :role_id, 
-            collection: Role.all, 
-            label: "Cargo", 
+            collection: Role.account_types,
+            label_method: :type_label,
+            label: "Tipo",
             required: true,
-            prompt: "Selecione um cargo", 
+            prompt: "Selecione um tipo",
             input_html: { class: "form-select" } %>
         <%= f.input :password,
                 required: true,

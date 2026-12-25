@@ -31,6 +31,7 @@ class Atleta < ApplicationRecord
 
   accepts_nested_attributes_for :pessoa
   accepts_nested_attributes_for :atleta_federacoes, allow_destroy: true
+  validates :whatsapp, length: { maximum: 30 }, allow_blank: true
 
   # Permitir os atributos buscáveis pelo Ransack
   def self.ransackable_attributes(auth_object = nil)

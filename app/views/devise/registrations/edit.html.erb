@@ -1,5 +1,5 @@
 <%= render "shared/context_nav", title: t("activerecord.models.user.other") do  %>
-  <%= content_tag(:span, link_to(t("activerecord.models.user.other"), users_path, class: "text-dark"), class: "breadcrumb-item") %>
+  <%= content_tag(:span, "Minha conta", class: "breadcrumb-item") %>
   <%= content_tag(:span, t("common.actions.#{params[:action]}"),class: "breadcrumb-item active")%>
 <% end %>
 <!-- Form Customizado -->
@@ -18,7 +18,10 @@
       <div class="form-inputs">
         <%= f.input :nome, required: true, autofocus: true %>
         <%= f.input :email, required: true, autofocus: true %>
-        <%= f.input :role_id, collection: Role.all, required: true, prompt: "Selecione um cargo", input_html: { class: "form-select" } %>
+        <div class="mb-3">
+          <span class="form-label">Tipo</span>
+          <div><%= resource.role&.type_label %></div>
+        </div>
         <%= f.input :cpf, required: true, autofocus: true, input_html: { disabled: true } %>
         <%= f.input :current_password,
                 hint: "Precisamos da sua senha atual para confirmar suas alterações",

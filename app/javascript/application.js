@@ -21,3 +21,5 @@ import "./custom/config.js";
 import "./custom/helpers.js";
 import "./custom/main.js";
 import "./custom/custom.js";
+import "./custom/atleta_federacoes.js";
+import "./custom/vinculo_person_search.js";

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_18_185559) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -113,6 +113,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_18_185559) do
     t.datetime "updated_at", null: false
     t.integer "ensino_id"
     t.integer "escola_id"
+    t.string "whatsapp"
     t.index ["calca_id"], name: "index_atletas_on_calca_id"
     t.index ["camisa_id"], name: "index_atletas_on_camisa_id"
     t.index ["ensino_id"], name: "index_atletas_on_ensino_id"

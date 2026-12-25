@@ -1,2 +1,16 @@
-<h1>Vinculos#show</h1>
-<p>Find me in app/views/vinculos/show.html.erb</p>
+<div class="card">
+  <div class="card-header"><h5 class="mb-0">Vínculo de modalidade</h5></div>
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-3">Pessoa</dt><dd class="col-sm-9"><%= @vinculo.pessoa&.nome %></dd>
+      <dt class="col-sm-3">Modalidade</dt><dd class="col-sm-9"><%= @vinculo.modalidade %></dd>
+      <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9"><%= @vinculo.categoria %></dd>
+      <dt class="col-sm-3">Função</dt><dd class="col-sm-9"><%= @vinculo.funcao %></dd>
+      <dt class="col-sm-3">Data de início</dt><dd class="col-sm-9"><%= l(@vinculo.data_inicio) if @vinculo.data_inicio %></dd>
+      <dt class="col-sm-3">Data de fim</dt><dd class="col-sm-9"><%= l(@vinculo.data_fim) if @vinculo.data_fim %></dd>
+      <dt class="col-sm-3">Situação</dt><dd class="col-sm-9"><%= @vinculo.ativo? ? "Ativo" : "Inativo" %></dd>
+    </dl>
+    <%= link_to "Editar", edit_vinculo_path(@vinculo), class: "btn btn-primary" %>
+    <%= link_to "Voltar", vinculos_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>

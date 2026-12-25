@@ -4,8 +4,13 @@ class Users::SessionsController < Devise::SessionsController
     super
   end
   
-   def after_sign_in_path_for(resource)
-    dashboard_path
+  def after_sign_in_path_for(resource)
+    case resource.role&.access_type
+    when :admin then dashboard_path
+    when :coodtec then atletas_path
+    when :externo then noticias_path
+    else root_path
+    end
   end
 
   def after_sign_out_path_for(resource)

@@ -1,7 +1,11 @@
 <div class="row g-3">
   <div class="col-md-6">
-    <%= f.association :pessoa, label: "Pessoa", label_method: :to_s, required: true,
-      input_html: { class: "select2", data: { placeholder: "Pesquisar por nome ou CPF" } } %>
+    <% pessoas = Pessoa.aptas_para_vinculo.or(Pessoa.where(id: f.object.pessoa_id)).order(:nome) %>
+    <%= label_tag :vinculo_pessoa_busca, "Pesquisar pessoa por nome ou CPF", class: "form-label" %>
+    <%= search_field_tag :vinculo_pessoa_busca, nil, class: "form-control mb-2", autocomplete: "off",
+      aria: { controls: "vinculo_pessoa_id" }, data: { vinculo_person_search: true } %>
+    <%= f.association :pessoa, label: "Pessoa", collection: pessoas, label_method: :to_s, required: true,
+      input_html: { class: "form-select" } %>
   </div>
   <div class="col-md-6">
     <%= f.association :modalidade, required: true, input_html: { class: "select2" } %>
@@ -10,24 +14,18 @@
     <%= f.association :categoria, required: true, input_html: { class: "select2" } %>
   </div>
   <div class="col-md-4">
-    <%= f.association :sexo, input_html: { class: "select2" } %>
+    <%= f.association :funcao, label: "Função", required: true, input_html: { class: "form-select" } %>
   </div>
   <div class="col-md-4">
-    <%= f.association :funcao, required: true, input_html: { class: "select2" } %>
-  </div>
-  <div class="col-md-6">
-    <%= f.association :federacao, input_html: { class: "select2" } %>
-  </div>
-  <div class="col-md-6">
-    <%= f.input :numero_federado, label: "Número federado" %>
+    <%= f.input :data_inicio, label: "Data de início", as: :string,
+      input_html: { type: "date", class: "form-control" } %>
   </div>
   <div class="col-md-4">
-    <%= f.input :data_inicio, as: :string, input_html: { type: "date", class: "form-control" } %>
-  </div>
-  <div class="col-md-4">
-    <%= f.input :data_fim, as: :string, input_html: { type: "date", class: "form-control" } %>
+    <%= f.input :data_fim, label: "Data de fim", as: :string,
+      input_html: { type: "date", class: "form-control" } %>
   </div>
   <div class="col-md-4 d-flex align-items-center">
-    <%= f.input :ativo, as: :boolean, label: "Vínculo ativo" %>
+    <%= f.input :ativo, as: :select, collection: [["Ativo", true], ["Inativo", false]],
+      label: "Situação", include_blank: false %>
   </div>
 </div>

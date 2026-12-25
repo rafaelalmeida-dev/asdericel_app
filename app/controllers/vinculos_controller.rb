@@ -7,7 +7,7 @@ class VinculosController < ApplicationController
   def index
     @q = Vinculo.ransack(params[:q])
     @pagy, @vinculos = pagy(@q.result(distinct: true).includes(
-      :pessoa, :modalidade, :categoria, :sexo, :funcao, :federacao
+      :pessoa, :modalidade, :categoria, :funcao
     ))
   end
 
@@ -40,8 +40,11 @@ class VinculosController < ApplicationController
   end
 
   def destroy
-    @vinculo.update(deleted_at: Time.current)
-    redirect_to vinculos_path, notice: "Vínculo desativado com sucesso."
+    if @vinculo.update(ativo: false)
+      redirect_to vinculos_path, notice: "Vínculo desativado com sucesso.", status: :see_other
+    else
+      redirect_to edit_vinculo_path(@vinculo), alert: @vinculo.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   private
@@ -52,8 +55,7 @@ class VinculosController < ApplicationController
 
   def vinculo_params
     params.require(:vinculo).permit(
-      :pessoa_id, :modalidade_id, :categoria_id, :sexo_id, :funcao_id,
-      :federacao_id, :numero_federado, :data_inicio, :data_fim, :ativo
+      :pessoa_id, :modalidade_id, :categoria_id, :funcao_id, :data_inicio, :data_fim, :ativo
     )
   end
 end

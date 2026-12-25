@@ -30,6 +30,13 @@ class Vinculo < ApplicationRecord
 
   validates :pessoa_id, :modalidade_id, :categoria_id, :funcao_id, presence: true
   validate :data_fim_nao_anterior_a_data_inicio
+  validate :pessoa_cadastrada, if: :will_save_change_to_pessoa_id?
+
+  def pessoa_cadastrada
+    return if pessoa_id.blank? || Pessoa.aptas_para_vinculo.exists?(pessoa_id)
+
+    errors.add(:pessoa, "deve estar cadastrada como associado ou atleta")
+  end
 
   def data_fim_nao_anterior_a_data_inicio
     return if data_inicio.blank? || data_fim.blank? || data_fim >= data_inicio
@@ -41,6 +48,9 @@ class Vinculo < ApplicationRecord
   def self.ransackable_attributes(auth_object = nil)
     # array de strings
     %w[
+      modalidade_id
+      categoria_id
+      funcao_id
       numero_federado
       data_inicio
       data_fim

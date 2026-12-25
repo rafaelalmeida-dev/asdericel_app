@@ -1,34 +1,39 @@
 <div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <h5 class="mb-0">Atletas e técnicos por categoria</h5>
-    <%= link_to "Exportar CSV", atletas_tecnicos_relatorios_path(format: :csv, q: params[:q]),
-      class: "btn btn-success" %>
+  <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+    <h5 class="mb-0"><%= @report.title %></h5>
+    <%= render "exportacoes", path: :atletas_tecnicos_relatorios_path, filters: @filters %>
   </div>
   <div class="card-header">
     <%= search_form_for @q, url: atletas_tecnicos_relatorios_path, html: { class: "row g-2" } do |f| %>
       <div class="col-md-4">
-        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control",
-          placeholder: "Nome ou CPF" %>
+        <%= f.label :pessoa_nome_or_pessoa_cpf_cont, "Nome ou CPF", class: "form-label" %>
+        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control" %>
       </div>
-      <div class="col-md-auto">
+      <div class="col-md-4">
+        <%= f.label :modalidade_id_eq, "Modalidade", class: "form-label" %>
+        <%= f.collection_select :modalidade_id_eq, Modalidade.order(:nome), :id, :nome,
+          { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-4">
+        <%= f.label :categoria_id_eq, "Categoria", class: "form-label" %>
+        <%= f.collection_select :categoria_id_eq, Categoria.order(:nome), :id, :nome,
+          { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-4">
+        <%= f.label :funcao_id_eq, "Função", class: "form-label" %>
+        <%= f.collection_select :funcao_id_eq, Funcao.order(:nome), :id, :nome,
+          { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-4">
+        <%= f.label :ativo_eq, "Situação", class: "form-label" %>
+        <%= f.select :ativo_eq, [["Ativo", "true"], ["Inativo", "false"]],
+          { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-auto align-self-end">
         <%= f.submit "Filtrar", class: "btn btn-primary" %>
+        <%= link_to "Limpar", atletas_tecnicos_relatorios_path, class: "btn btn-outline-secondary" %>
       </div>
     <% end %>
   </div>
-  <div class="card-body table-responsive">
-    <table class="table table-bordered table-striped">
-      <thead><tr><th>Pessoa</th><th>CPF</th><th>Modalidade</th><th>Categoria</th><th>Sexo</th><th>Função</th><th>Federação</th><th>Situação</th></tr></thead>
-      <tbody>
-        <% @vinculos.each do |vinculo| %>
-          <tr>
-            <td><%= vinculo.pessoa.nome %></td><td><%= vinculo.pessoa.cpf %></td>
-            <td><%= vinculo.modalidade %></td><td><%= vinculo.categoria %></td>
-            <td><%= vinculo.sexo %></td><td><%= vinculo.funcao %></td>
-            <td><%= vinculo.federacao %></td>
-            <td><%= vinculo.ativo? ? "Ativo" : "Inativo" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+  <%= render "tabela", report: @report %>
 </div>

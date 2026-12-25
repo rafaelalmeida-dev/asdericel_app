@@ -1,9 +1,10 @@
-<%= render "shared/context_nav", title: t("activerecord.models.dirigente.other"), new_path: new_dirigente_path do  %>
+<%= render "shared/context_nav", title: "Histórico de dirigentes" do %>
   <span class="breadcrumb-item active"><%= t("activerecord.models.dirigente.other") %></span>
 <% end %>
 <%= render "shared/notice" %>
 <div class="card">
   <div class="card-header d-flex">
+    <%= link_to "Vínculos de modalidades", vinculos_path, class: "btn btn-primary me-3" %>
     <%= search_form_for @q, html: { class: "d-flex gap-2" , autocomplete: "off"} do |f| %>
       <%= f.search_field :cref_cont, class: "form-control", placeholder: t("activerecord.attributes.dirigente.cref") %>
       <%= link_to dirigentes_path, class: "btn btn-outline-secondary d-flex align-items-center justify-content-center" do %>
@@ -39,12 +40,6 @@
                   <div class="dropdown-menu">
                     <div class="dropdown-header"><%= t("common.table_dropdown_options") %></div>
                     <%= link_to content_tag(:i, "", class: "ph ph-eye me-2") + t("common.actions.show"), dirigente_path(dirigente), class: "dropdown-item" %>
-                    <%= link_to content_tag(:i, "", class: "ph ph-pen me-2") + t("common.actions.edit"), edit_dirigente_path(dirigente), class: "dropdown-item" %>
-                    <%= form_for dirigente, method: :delete do |f| %>
-                      <button class="dropdown-item hand-pointer" data-confirm-delete="<%= dirigente_path(dirigente) %>" data-csrf-token="<%= form_authenticity_token %>">
-                        <i class="ph ph-trash-simple me-2"></i><%= t("common.actions.delete") %>
-                      </button>
-                    <% end %>
                   </div>
                 </div>
               </td>

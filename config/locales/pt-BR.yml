@@ -95,13 +95,14 @@ pt-BR:
         passaporte: "Passaporte"
         profissao: "Profissão"
         sexo_id: "Sexo"
-        estadocivil_id: "Estado Civil"
+        estado_civil: "Estado civil"
+        estado_civil_id: "Estado civil"
         ensino_id: "Ensino"
       associado:
         pessoa_id: "Pessoa"
       
       user:
-        role_id: Perfil 
+        role_id: Tipo
         nome: "Nome"
         email: "E-mail"
         cpf: "CPF"

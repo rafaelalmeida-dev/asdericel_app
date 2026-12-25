@@ -25,6 +25,10 @@ class Pessoa < ApplicationRecord
   has_one :associado
   has_many :vinculos, dependent: :restrict_with_error
 
+  scope :aptas_para_vinculo, -> {
+    where(id: Associado.select(:pessoa_id)).or(where(id: Atleta.select(:pessoa_id)))
+  }
+
   belongs_to :sexo
   belongs_to :estado_civil, class_name: 'EstadoCivil'
   # belongs_to :ensino
@@ -53,9 +57,7 @@ class Pessoa < ApplicationRecord
   def self.ransackable_associations(auth_object = nil)
     %w[
       sexo
-      estadocivil
-      ensino
-      funcao
+      estado_civil
     ]
   end
   def to_s

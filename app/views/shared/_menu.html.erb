@@ -17,28 +17,35 @@
         <div class="menu-title">Home</div>
       <% end %>
     </li>
+    <% if system_access?("users") %>
     <li class="menu-item">
       <%= link_to users_path, class: "menu-link" do %>
         <i class="menu-icon tf-icons bx bx-layout"></i>
         <div class="menu-title">Usuários</div>
       <% end %>
     </li>
+    <% end %>
+    <% if system_access?("associados") %>
     <li class="menu-item">
       <%= link_to associados_path, class: "menu-link" do %>
         <i class="menu-icon tf-icons bx bx-layout"></i>
         <div class="menu-title">Associados</div>
       <% end %>
     </li>
+    <% end %>
+    <% if system_access?("atletas") %>
     <li class="menu-item">
       <%= link_to atletas_path, class: "menu-link" do %>
         <i class="menu-icon tf-icons bx bx-layout"></i>
         <div class="menu-title">Atletas</div>
       <% end %>
     </li>
+    <% end %>
+    <% if system_access?("vinculos") %>
     <li class="menu-item">
       <%= link_to vinculos_path, class: "menu-link" do %>
         <i class="menu-icon tf-icons bx bx-layout"></i>
-        <div class="menu-title">Gerenciamento de Vínculos</div>
+        <div class="menu-title">Vínculos de modalidades</div>
       <% end %>
     </li>
     <li class="menu-item">
@@ -66,7 +73,9 @@
         <div class="menu-title">Eventos</div>
       <% end %>
     </li>
+    <% end %>
     <!-- Conteúdo Externo -->
+    <% if system_access?("noticias") %>
     <li class="menu-item">
       <a class="menu-link d-flex justify-content-between align-items-center" 
         data-bs-toggle="collapse" 
@@ -89,7 +98,9 @@
         </li>
       </ul>
     </li>
+    <% end %>
     <!-- Tabelas Referenciais -->
+    <% if system_access?("funcoes") %>
     <li class="menu-item">
       <a class="menu-link d-flex justify-content-between align-items-center" 
         data-bs-toggle="collapse" 
@@ -152,5 +163,6 @@
         </li>
       </ul>
     </li>
+    <% end %>
   </ul>
 </aside>

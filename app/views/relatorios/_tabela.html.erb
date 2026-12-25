@@ -1,0 +1,28 @@
+<div class="card-body table-responsive">
+  <% if report.totals.any? %>
+    <dl class="d-flex flex-wrap gap-3" aria-label="Contagem do relatório">
+      <% report.totals.each do |label, value| %>
+        <div><dt class="d-inline"><%= label %></dt> <dd class="d-inline"><%= value %></dd></div>
+      <% end %>
+    </dl>
+  <% end %>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <% report.headers.each do |header| %>
+          <th scope="col"><%= header %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% report.rows.each do |row| %>
+        <tr>
+          <% row.each do |value| %><td><%= value %></td><% end %>
+        </tr>
+      <% end %>
+      <% if report.rows.empty? %>
+        <tr><td colspan="<%= report.headers.size %>">Nenhum resultado encontrado.</td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

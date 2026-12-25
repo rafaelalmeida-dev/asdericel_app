@@ -1,33 +1,24 @@
 <div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <h5 class="mb-0">Relação geral de associados</h5>
-    <%= link_to "Exportar CSV", associados_relatorios_path(format: :csv, q: params[:q]),
-      class: "btn btn-success" %>
+  <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+    <h5 class="mb-0"><%= @report.title %></h5>
+    <%= render "exportacoes", path: :associados_relatorios_path, filters: @filters %>
   </div>
   <div class="card-header">
     <%= search_form_for @q, url: associados_relatorios_path, html: { class: "row g-2" } do |f| %>
-      <div class="col-md-4">
-        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control",
-          placeholder: "Nome ou CPF" %>
+      <div class="col-md-5">
+        <%= f.label :pessoa_nome_or_pessoa_cpf_cont, "Nome ou CPF", class: "form-label" %>
+        <%= f.search_field :pessoa_nome_or_pessoa_cpf_cont, class: "form-control" %>
       </div>
-      <div class="col-md-auto">
+      <div class="col-md-3">
+        <%= f.label :ativo_eq, "Situação", class: "form-label" %>
+        <%= f.select :ativo_eq, [["Ativo", "true"], ["Inativo", "false"]],
+          { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-auto align-self-end">
         <%= f.submit "Filtrar", class: "btn btn-primary" %>
+        <%= link_to "Limpar", associados_relatorios_path, class: "btn btn-outline-secondary" %>
       </div>
     <% end %>
   </div>
-  <div class="card-body table-responsive">
-    <table class="table table-bordered table-striped">
-      <thead><tr><th>Nome</th><th>CPF</th><th>Tipo</th><th>WhatsApp</th><th>Estado civil</th><th>Cadastro</th><th>Situação</th></tr></thead>
-      <tbody>
-        <% @associados.each do |associado| %>
-          <tr>
-            <td><%= associado.pessoa.nome %></td><td><%= associado.pessoa.cpf %></td>
-            <td><%= associado.tipo_socio %></td><td><%= associado.whatsapp %></td>
-            <td><%= associado.pessoa.estado_civil %></td><td><%= l(associado.data_cadastro) if associado.data_cadastro %></td>
-            <td><%= associado.ativo? ? "Ativo" : "Inativo" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+  <%= render "tabela", report: @report %>
 </div>

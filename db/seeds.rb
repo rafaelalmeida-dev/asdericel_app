@@ -8,12 +8,14 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-%w[Administrador Coordenador/Técnico Externo].each do |nome|
-  Role.find_or_create_by!(nome: nome)
+{ admin: "Administrador", coodtec: "COODTEC", externo: "Externo" }.each do |type, name|
+  Role.find_or_create_by!(nome: name) unless Role.account_types.any? { |role| role.access_type == type }
 end
 
-%w[SOLTEIRO CASADO DIVORCIADO VIÚVO SEPARADO].each do |nome|
-  EstadoCivil.find_or_create_by!(nome: nome)
+%w[Solteiro Casado Divorciado Viúvo Separado].each do |name|
+  key = I18n.transliterate(name).downcase
+  existing = EstadoCivil.pluck(:nome).any? { |item| I18n.transliterate(item.to_s).downcase.sub(/\s*\(a\)\z/, "") == key }
+  EstadoCivil.create!(nome: name) unless existing
 end
 
 [

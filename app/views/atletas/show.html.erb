@@ -12,13 +12,12 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "atleta", f: f , disabled: true %>
-        <%= link_to "Gerar ficha", ficha_atleta_path(@atleta),
-          class: "btn btn-primary", target: "_blank", rel: "noopener" %>
-        <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>
+      <%= render "atleta", f: f, disabled: true %>
+      <%= link_to "Gerar ficha", ficha_atleta_path(@atleta),
+        class: "btn btn-primary", target: "_blank", rel: "noopener" %>
+      <%= link_to "Baixar ficha em PDF", ficha_atleta_path(@atleta, format: :pdf),
+        class: "btn btn-outline-primary" %>
+      <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
     </div>
   </div>
 <% end %>

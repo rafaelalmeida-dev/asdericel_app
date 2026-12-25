@@ -7,7 +7,8 @@
       <%= pf.input :nomesocial %>
     </div>
     <div class="col-6">
-      <%= pf.input :nomeconhecido ,input_html: {  placeholder: "Nome conhecido na Modalidade" }%>
+      <%= pf.input :nomeconhecido, label: "Nome conhecido (opcional)", required: false,
+        input_html: { placeholder: "Nome conhecido na modalidade" } %>
     </div>
     <div class="col-3">
       <%= pf.association :sexo, required: true ,input_html: {  class: "select2" } %>

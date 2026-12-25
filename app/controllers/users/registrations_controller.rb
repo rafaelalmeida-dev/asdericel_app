@@ -57,9 +57,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
   protected
 
   def authorize_internal_user!
-    unless current_user
-      redirect_to root_path, alert: "Acesso negado."
-    end
+    authenticate_user!
+    head :forbidden unless current_user.can_access_area?("users")
   end
 
   # If you have extra params to permit, append them to the sanitizer.
@@ -69,7 +68,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :email, :nome, :role_id ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :email, :nome ])
   end
 
   # The path used after sign up.
