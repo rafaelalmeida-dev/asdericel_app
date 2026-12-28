@@ -17,7 +17,11 @@ class AddEventManagement < ActiveRecord::Migration[7.2]
     add_index :eventos, "evento_serie_id, LOWER(edicacao)", unique: true,
       where: "edicacao IS NOT NULL AND edicacao <> ''", name: "index_eventos_serie_edicao"
 
-    add_reference :equipes, :categoria, foreign_key: true
+    add_reference :equipes, :categoria, index: false unless column_exists?(:equipes, :categoria_id)
+    add_index :equipes, :categoria_id unless index_exists?(:equipes, :categoria_id)
+    unless foreign_key_exists?(:equipes, :categorias, column: :categoria_id)
+      add_foreign_key :equipes, :categorias, column: :categoria_id
+    end
     add_column :equipes, :prefixo_codigo, :string, default: "EQ", null: false
     add_column :escolas, :emec, :string
     add_column :atletas, :celular, :string
@@ -49,7 +53,7 @@ class AddEventManagement < ActiveRecord::Migration[7.2]
     remove_column :atletas, :celular
     remove_column :escolas, :emec
     remove_column :equipes, :prefixo_codigo
-    remove_reference :equipes, :categoria, foreign_key: true
+    # O vínculo com a categoria pode vir de uma versão anterior. O rollback preserva esses dados.
     remove_index :eventos, name: "index_eventos_serie_edicao"
     remove_reference :eventos, :evento_serie, foreign_key: { to_table: :evento_series }
     drop_table :evento_series
