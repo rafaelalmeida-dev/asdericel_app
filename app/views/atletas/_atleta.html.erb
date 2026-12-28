@@ -45,6 +45,9 @@
 <hr>
 <div class="row">
   <div class="col-md-6">
+    <%= f.input :celular, as: :tel, input_html: { class: "telefone", disabled: local_assigns[:disabled] } %>
+  </div>
+  <div class="col-md-6">
     <%= f.input :whatsapp, label: "WhatsApp", as: :tel,
       input_html: { class: "telefone", disabled: local_assigns[:disabled] } %>
   </div>
@@ -58,7 +61,8 @@
     <%= f.association :ensino, input_html: {  class: "select2", disabled: local_assigns[:disabled]  } %>
   </div>
   <div class="col-6">
-    <%= f.association :escola, input_html: {  class: "select2", disabled: local_assigns[:disabled]  } %>
+    <%= f.association :escola, label: "Instituição", label_method: :nome,
+      input_html: { class: "select2", disabled: local_assigns[:disabled] } %>
   </div>
   <hr>
   <div class="col-3">

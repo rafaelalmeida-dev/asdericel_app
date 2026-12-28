@@ -1,12 +1,12 @@
 class EquipesController < ApplicationController
-  before_action :set_equipe, only: %i[show edit update destroy atletas]
+  before_action :set_equipe, only: %i[show edit update destroy atletas associar_atletas adicionar_comissao remover_comissao]
 
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Equipes", :equipes_path
 
   def index
     @q = Equipe.ransack(params[:q])
-    @pagy, @equipes = pagy(@q.result)
+    @pagy, @equipes = pagy(@q.result.includes(:modalidade, :categoria).order(:id))
   end
 
   def show
@@ -19,8 +19,13 @@ class EquipesController < ApplicationController
   end
 
   def atletas
-    @atletas = Atleta.all
-    add_breadcrumb t("common.actions.atletas")
+    @atletas = Atleta.joins(:pessoa).includes(:pessoa)
+      .where.not(id: @equipe.atleta_equipes.where.not(atleta_id: nil).select(:atleta_id)).order("pessoas.nome")
+    @atleta_equipes = @equipe.atleta_equipes.includes(atleta: :pessoa)
+    @comissoes = @equipe.equipe_comissoes.includes(vinculo: %i[pessoa funcao])
+    @vinculos_disponiveis = @equipe.vinculos_de_comissao
+      .where.not(id: @equipe.equipe_comissoes.select(:vinculo_id)).includes(:pessoa, :funcao)
+    add_breadcrumb "Atletas e comissão técnica"
   end
 
   def edit
@@ -39,24 +44,28 @@ class EquipesController < ApplicationController
   end
 
   def associar_atletas
-    equipe = Equipe.find(params[:id])
     atleta = Atleta.find_by(id: params[:atleta_id])
 
-    return render json: { error: "Atleta não informado" }, status: :unprocessable_entity if atleta.nil?
-
-    if AtletaEquipe.exists?(equipe_id: equipe.id, atleta_id: atleta.id, deleted_at: nil)
-      return render json: { error: "Atleta já associado a esta equipe" }, status: :unprocessable_entity
+    erro = "Selecione um atleta." unless atleta
+    if atleta
+      @equipe.with_lock do
+        if @equipe.atleta_equipes.exists?(atleta_id: atleta.id)
+          erro = "Atleta já associado a esta equipe."
+        else
+          @atleta_equipe = @equipe.atleta_equipes.create!(atleta: atleta)
+        end
+      end
     end
 
-    atleta_equipe = AtletaEquipe.create!(
-      equipe_id: equipe.id,
-      atleta_id: atleta.id
-    )
-
-    render json: {
-      success: true,
-      atleta_equipe_id: atleta_equipe.id
-    }
+    if request.media_type == "application/json" || request.format.json?
+      if erro
+        render json: { error: erro }, status: :unprocessable_entity
+      else
+        render json: { success: true, atleta_equipe_id: @atleta_equipe.id }
+      end
+    else
+      redirect_to atletas_equipe_path(@equipe), flash: erro ? { alert: erro } : { notice: "Atleta associado." }, status: :see_other
+    end
   end
 
   def update
@@ -76,11 +85,31 @@ class EquipesController < ApplicationController
   end
 
   def remover_atleta
-    atleta_equipe = AtletaEquipe.find_by(id: params[:id], deleted_at: nil)
+    atleta_equipe = if params[:atleta_equipe_id].present?
+      AtletaEquipe.find_by(equipe_id: params[:id], id: params[:atleta_equipe_id])
+    else
+      AtletaEquipe.find_by(id: params[:id])
+    end
     return render json: { error: "Registro não encontrado" }, status: :not_found unless atleta_equipe
 
     atleta_equipe.update!(deleted_at: Time.current)
-    render json: { success: true }
+    if params[:atleta_equipe_id].present? && !request.format.json?
+      redirect_to atletas_equipe_path(atleta_equipe.equipe_id), notice: "Atleta removido da equipe.", status: :see_other
+    else
+      render json: { success: true }
+    end
+  end
+
+  def adicionar_comissao
+    membro = @equipe.equipe_comissoes.build(vinculo_id: params[:vinculo_id])
+    salvo = @equipe.with_lock { membro.save }
+    mensagem = salvo ? { notice: "Membro da comissão adicionado." } : { alert: membro.errors.full_messages.to_sentence }
+    redirect_to atletas_equipe_path(@equipe), flash: mensagem, status: :see_other
+  end
+
+  def remover_comissao
+    @equipe.equipe_comissoes.find(params[:comissao_id]).destroy!
+    redirect_to atletas_equipe_path(@equipe), notice: "Membro removido da comissão.", status: :see_other
   end
 
   private
@@ -91,6 +120,8 @@ class EquipesController < ApplicationController
   end
 
   def equipe_params
-    params.require(:equipe).permit(:nome, :modalidade_id)
+    campos = %i[nome modalidade_id categoria_id]
+    campos << :prefixo_codigo if action_name == "create"
+    params.require(:equipe).permit(*campos)
   end
 end

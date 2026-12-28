@@ -20,6 +20,7 @@ class Escola < ApplicationRecord
     %w[
       nome
       inep
+      emec
       telefone
       municipio
       estado

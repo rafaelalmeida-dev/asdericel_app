@@ -1,0 +1,23 @@
+<%= render "shared/event_management_nav" %>
+<%= simple_form_for @participacao, html: { multipart: true } do |f| %>
+  <div class="card">
+    <div class="card-body">
+      <% if @participacao.errors.any? %>
+        <div class="alert alert-danger" role="alert"><%= @participacao.errors.full_messages.to_sentence %></div>
+      <% end %>
+      <%= f.association :evento, collection: Evento.includes(:evento_serie).order(:nome, :datainicio),
+        label: "Evento e edição", label_method: :rotulo %>
+      <%= f.association :equipe, collection: Equipe.order(:nome), label_method: :rotulo %>
+      <%= f.association :categoria, collection: Categoria.order(:nome), label_method: :nome_exibicao %>
+      <%= f.input :classificacao, label: "Classificação" %>
+      <%= f.input :observacoes, label: "Observações", input_html: { rows: 5 } %>
+      <%= f.input :anexos, as: :file, label: "Adicionar fotos ou vídeos",
+        input_html: { multiple: true, accept: "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" } %>
+      <% if @participacao.persisted? %>
+        <%= f.input :atualizar_elenco, as: :boolean, label: "Atualizar o elenco com a composição atual da equipe" %>
+      <% end %>
+      <%= f.submit "Salvar participação", class: "btn btn-primary" %>
+      <%= link_to "Voltar", participacoes_eventos_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

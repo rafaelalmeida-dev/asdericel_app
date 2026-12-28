@@ -2,7 +2,7 @@ class EscolasController < ApplicationController
   before_action :set_escola, only: %i[show edit update destroy]
 
   add_breadcrumb "Home", :root_path
-  add_breadcrumb "Escolas", :escolas_path
+  add_breadcrumb "Instituições", :escolas_path
 
   def index
     @q = Escola.ransack(params[:q])

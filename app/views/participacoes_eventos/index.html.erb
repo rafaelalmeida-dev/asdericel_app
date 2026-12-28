@@ -1,0 +1,30 @@
+<%= render "shared/event_management_nav" %>
+<%= render "shared/notice" %>
+<div class="card">
+  <div class="card-header d-flex flex-wrap justify-content-between gap-2">
+    <h5 class="mb-0">Participações por edição</h5>
+    <div>
+      <%= link_to "Relatório de eventos", eventos_relatorios_path, class: "btn btn-outline-primary" %>
+      <%= link_to "Vincular equipe", new_participacao_evento_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead><tr><th>Evento e edição</th><th>Equipe</th><th>Categoria</th><th>Classificação</th></tr></thead>
+      <tbody>
+        <% @participacoes.each do |participacao| %>
+          <tr>
+            <td><%= link_to participacao.evento.rotulo, participacao_evento_path(participacao) %></td>
+            <td><%= participacao.equipe.rotulo %></td>
+            <td><%= participacao.categoria&.nome_exibicao %></td>
+            <td><%= participacao.classificacao %></td>
+          </tr>
+        <% end %>
+        <% if @participacoes.empty? %>
+          <tr><td colspan="4">Nenhuma participação registrada.</td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer"><%= pagy_navigation(@pagy) %></div>
+</div>

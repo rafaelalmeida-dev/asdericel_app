@@ -4,6 +4,7 @@ Rails.application.routes.draw do
     collection do
       get :associados
       get :atletas_tecnicos
+      get :eventos
     end
   end
   resources :noticias
@@ -15,6 +16,7 @@ Rails.application.routes.draw do
   resources :atletas do
     member do
       get :ficha
+      get :ficha_assinada
     end
   end
   resources :calcas
@@ -28,9 +30,15 @@ Rails.application.routes.draw do
       get  :atletas
       post :associar_atletas
       delete :remover_atleta
+      post :adicionar_comissao
+      delete :remover_comissao
     end
   end
   resources :escolas
+  resources :participacoes_eventos, path: "eventos/participacoes",
+    only: %i[index show new create edit update] do
+    get :anexo, on: :member
+  end
   resources :eventos
   resources :federacoes
   resources :parentescos

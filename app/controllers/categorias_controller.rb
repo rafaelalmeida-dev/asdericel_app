@@ -33,8 +33,11 @@ class CategoriasController < ApplicationController
   end
 
   def destroy
-    @categoria.destroy
-    redirect_to categorias_url, notice: t("common.destroyed", model: Categoria.model_name.human)
+    if @categoria.destroy
+      redirect_to categorias_url, notice: t("messages.deleted_successfully"), status: :see_other
+    else
+      redirect_to categorias_url, alert: t("messages.delete_failed_due_to_dependencies"), status: :see_other
+    end
   end
 
   private
@@ -43,6 +46,6 @@ class CategoriasController < ApplicationController
     end
 
     def categoria_params
-      params.require(:categoria).permit(:nome, :sexo, :idade_minima, :idade_maxima)
+      params.require(:categoria).permit(:nome, :idade_minima, :idade_maxima)
     end
 end

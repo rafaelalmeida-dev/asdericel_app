@@ -26,7 +26,7 @@
       <%= pf.input :datanascimento, as: :string, input_html: { type: "date", class: "form-control"} %>
     </div>
     <div class="col-3">
-      <%= pf.input :cpf, input_html: { class: "cpf"}%>
+      <%= pf.input :cpf, required: pf.object.new_record? || pf.object.cpf.present?, input_html: { class: "cpf" } %>
     </div>
     <div class="col-3">
       <%= pf.input :cinrg ,input_html: {  placeholder: "Identidade" }%>

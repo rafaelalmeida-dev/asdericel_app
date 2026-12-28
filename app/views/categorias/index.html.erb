@@ -6,7 +6,6 @@
   <thead>
     <tr>
       <th><%= Categoria.human_attribute_name(:nome) %></th>
-      <th><%= Categoria.human_attribute_name(:sexo) %></th>
       <th><%= Categoria.human_attribute_name(:idade_minima) %></th>
       <th><%= Categoria.human_attribute_name(:idade_maxima) %></th>
       <th></th>
@@ -15,8 +14,7 @@
   <tbody>
     <% @categorias.each do |categoria| %>
       <tr>
-        <td><%= categoria.nome %></td>
-        <td><%= categoria.sexo %></td>
+        <td><%= categoria.nome_exibicao %></td>
         <td><%= categoria.idade_minima %></td>
         <td><%= categoria.idade_maxima %></td>
         <td>

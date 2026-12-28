@@ -3,7 +3,7 @@
   <%= content_tag(:span, t("common.actions.#{params[:action]}"),class: "breadcrumb-item active")%>
 <% end %>
 <!-- Form Customizado -->
-<%= simple_form_for(@atleta) do |f| %>
+<%= simple_form_for(@atleta, html: { multipart: true }) do |f| %>
   <!-- Área de notificações -->
   <%= render "shared/model_errors" %>
   <%= render "shared/notice" %>
@@ -15,11 +15,14 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "atleta", f: f %>
-        <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>    
+      <%= render "atleta", f: f %>
+      <%= f.input :ficha_assinada, as: :file, label: "Ficha assinada",
+        hint: "PDF ou imagem de até 15 MB", input_html: { accept: "application/pdf,image/jpeg,image/png,image/webp" } %>
+      <% if @atleta.persisted? && @atleta.ficha_assinada_attachment&.persisted? %>
+        <p><%= link_to "Baixar ficha assinada", ficha_assinada_atleta_path(@atleta) %></p>
+      <% end %>
+      <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
+      <%= btn_submit(f) %>
     </div>
   </div>
 <% end %>

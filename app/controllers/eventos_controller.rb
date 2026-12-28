@@ -6,15 +6,17 @@ class EventosController < ApplicationController
 
   def index
     @q = Evento.ransack(params[:q])
-    @pagy, @eventos = pagy(@q.result)
+    @pagy, @eventos = pagy(@q.result.includes(:evento_serie, participacoes_eventos: :categoria).order(id: :desc))
   end
 
   def show
+    @participacoes = @evento.participacoes_eventos.includes(:equipe, :categoria)
     add_breadcrumb @evento.nome, evento_path(@evento)
   end
 
   def new
-    @evento = Evento.new
+    serie = EventoSerie.find_by(id: params[:evento_serie_id])
+    @evento = Evento.new(evento_serie: serie, nome: serie&.nome)
     add_breadcrumb t("common.actions.new"), new_evento_path
   end
 
@@ -57,8 +59,8 @@ class EventosController < ApplicationController
   end
 
   def evento_params
-    unpermitted = %w[id deleted_at created_by updated_by]
-    permitted = Evento.column_names.reject { |col| unpermitted.include?(col) }
-    params.require(:evento).permit(permitted.map(&:to_sym))
+    campos = %i[nome edicacao promotor local datainicio datafim]
+    campos << :evento_serie_id if action_name == "create"
+    params.require(:evento).permit(*campos)
   end
 end

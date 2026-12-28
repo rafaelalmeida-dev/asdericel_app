@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -114,6 +114,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.integer "ensino_id"
     t.integer "escola_id"
     t.string "whatsapp"
+    t.string "celular"
     t.index ["calca_id"], name: "index_atletas_on_calca_id"
     t.index ["camisa_id"], name: "index_atletas_on_camisa_id"
     t.index ["ensino_id"], name: "index_atletas_on_ensino_id"
@@ -141,7 +142,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
 
   create_table "categorias", force: :cascade do |t|
     t.string "nome", null: false
-    t.string "sexo", null: false
+    t.string "sexo"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "created_by"
@@ -205,6 +206,16 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "equipe_comissoes", force: :cascade do |t|
+    t.bigint "equipe_id", null: false
+    t.bigint "vinculo_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["equipe_id", "vinculo_id"], name: "index_equipe_comissoes_on_equipe_id_and_vinculo_id", unique: true
+    t.index ["equipe_id"], name: "index_equipe_comissoes_on_equipe_id"
+    t.index ["vinculo_id"], name: "index_equipe_comissoes_on_vinculo_id"
+  end
+
   create_table "equipes", force: :cascade do |t|
     t.string "nome"
     t.string "created_by"
@@ -213,6 +224,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "modalidade_id"
+    t.bigint "categoria_id"
+    t.string "prefixo_codigo", default: "EQ", null: false
+    t.index ["categoria_id"], name: "index_equipes_on_categoria_id"
     t.index ["modalidade_id"], name: "index_equipes_on_modalidade_id"
   end
 
@@ -227,6 +241,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "emec"
   end
 
   create_table "estados_civis", force: :cascade do |t|
@@ -234,6 +249,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.string "created_by"
     t.string "updated_by"
     t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "evento_series", force: :cascade do |t|
+    t.string "nome", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -250,6 +271,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "evento_serie_id", null: false
+    t.index "evento_serie_id, lower((edicacao)::text)", name: "index_eventos_serie_edicao", unique: true, where: "((edicacao IS NOT NULL) AND ((edicacao)::text <> ''::text))"
+    t.index ["evento_serie_id"], name: "index_eventos_on_evento_serie_id"
   end
 
   create_table "federacoes", force: :cascade do |t|
@@ -301,6 +325,21 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "participacoes_eventos", force: :cascade do |t|
+    t.bigint "evento_id", null: false
+    t.bigint "equipe_id", null: false
+    t.bigint "categoria_id"
+    t.string "classificacao"
+    t.text "observacoes"
+    t.jsonb "elenco", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["categoria_id"], name: "index_participacoes_eventos_on_categoria_id"
+    t.index ["equipe_id"], name: "index_participacoes_eventos_on_equipe_id"
+    t.index ["evento_id", "equipe_id"], name: "index_participacoes_eventos_on_evento_id_and_equipe_id", unique: true
+    t.index ["evento_id"], name: "index_participacoes_eventos_on_evento_id"
   end
 
   create_table "pessoas", force: :cascade do |t|
@@ -427,7 +466,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_150100) do
   add_foreign_key "dirigentes", "ensinos"
   add_foreign_key "dirigentes", "federacoes"
   add_foreign_key "dirigentes", "pessoas"
+  add_foreign_key "equipe_comissoes", "equipes"
+  add_foreign_key "equipe_comissoes", "vinculos"
+  add_foreign_key "equipes", "categorias"
   add_foreign_key "equipes", "modalidades"
+  add_foreign_key "eventos", "evento_series", column: "evento_serie_id"
+  add_foreign_key "participacoes_eventos", "categorias"
+  add_foreign_key "participacoes_eventos", "equipes"
+  add_foreign_key "participacoes_eventos", "eventos"
   add_foreign_key "pessoas", "estados_civis"
   add_foreign_key "pessoas", "sexos"
   add_foreign_key "responsaveis", "parentescos"

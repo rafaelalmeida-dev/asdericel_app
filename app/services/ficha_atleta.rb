@@ -90,7 +90,7 @@ class FichaAtleta
   end
 
   def contato
-    atleta.whatsapp.presence || @pessoa.associado&.whatsapp.presence || @pessoa.associado&.celular
+    atleta.celular.presence || atleta.whatsapp.presence || @pessoa.associado&.whatsapp.presence || @pessoa.associado&.celular
   end
 
   def registros

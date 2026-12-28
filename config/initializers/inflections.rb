@@ -8,5 +8,6 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.irregular "funcao", "funcoes"
   inflect.irregular "estado_civil", "estados_civis"
   inflect.irregular "atleta_equipe", "atleta_equipes"
+  inflect.irregular "participacao_evento", "participacoes_eventos"
   inflect.irregular "noticia", "noticias"
 end

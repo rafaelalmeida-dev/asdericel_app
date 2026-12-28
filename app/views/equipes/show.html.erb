@@ -13,11 +13,11 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "equipe", f: f %>
+      <%= render "equipe", f: f, disabled: true %>
+      <div class="d-flex gap-2">
         <%= link_to t("common.back"), equipes_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>    
+        <%= link_to "Atletas e comissão técnica", atletas_equipe_path(@equipe), class: "btn btn-primary" %>
+      </div>
     </div>
   </div>
 <% end %>

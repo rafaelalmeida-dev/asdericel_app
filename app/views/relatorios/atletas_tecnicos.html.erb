@@ -16,7 +16,7 @@
       </div>
       <div class="col-md-4">
         <%= f.label :categoria_id_eq, "Categoria", class: "form-label" %>
-        <%= f.collection_select :categoria_id_eq, Categoria.order(:nome), :id, :nome,
+        <%= f.collection_select :categoria_id_eq, Categoria.order(:nome), :id, :nome_exibicao,
           { include_blank: "Todas" }, class: "form-select" %>
       </div>
       <div class="col-md-4">
@@ -28,6 +28,16 @@
         <%= f.label :ativo_eq, "Situação", class: "form-label" %>
         <%= f.select :ativo_eq, [["Ativo", "true"], ["Inativo", "false"]],
           { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-md-4">
+        <%= label_tag "q_camisa_id_eq", "Tamanho da camisa", class: "form-label" %>
+        <%= select_tag "q[camisa_id_eq]", options_from_collection_for_select(Camisa.order(:numero), :id, :numero, @filters["camisa_id_eq"]),
+          include_blank: "Todos", class: "form-select" %>
+      </div>
+      <div class="col-md-4">
+        <%= label_tag "q_calca_id_eq", "Tamanho da calça", class: "form-label" %>
+        <%= select_tag "q[calca_id_eq]", options_from_collection_for_select(Calca.order(:numero), :id, :numero, @filters["calca_id_eq"]),
+          include_blank: "Todos", class: "form-select" %>
       </div>
       <div class="col-md-auto align-self-end">
         <%= f.submit "Filtrar", class: "btn btn-primary" %>

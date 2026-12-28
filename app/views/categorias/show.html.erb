@@ -1,7 +1,6 @@
-<h1><%= @categoria.nome %></h1>
+<h1><%= @categoria.nome_exibicao %></h1>
 
 <ul class="list-group mb-3">
-  <li class="list-group-item"><strong><%= Categoria.human_attribute_name(:sexo) %>:</strong> <%= @categoria.sexo %></li>
   <li class="list-group-item"><strong><%= Categoria.human_attribute_name(:idade_minima) %>:</strong> <%= @categoria.idade_minima %></li>
   <li class="list-group-item"><strong><%= Categoria.human_attribute_name(:idade_maxima) %>:</strong> <%= @categoria.idade_maxima %></li>
 </ul>

@@ -1,12 +1,14 @@
 class AtletasController < ApplicationController
-  before_action :set_atleta, only: %i[show edit update destroy ficha]
+  include ActiveStorage::SetCurrent
+
+  before_action :set_atleta, only: %i[show edit update destroy ficha ficha_assinada]
 
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Atletas", :atletas_path
 
   def index
     @q = Atleta.ransack(params[:q])
-    @pagy, @atletas = pagy(@q.result)
+    @pagy, @atletas = pagy(@q.result.includes(:pessoa).order(:id))
   end
 
   def show
@@ -66,6 +68,13 @@ class AtletasController < ApplicationController
     end
   end
 
+  def ficha_assinada
+    return head :not_found unless @atleta.ficha_assinada.attached?
+
+    expires_now
+    redirect_to @atleta.ficha_assinada.blob.url(expires_in: 5.minutes, disposition: :attachment), allow_other_host: true
+  end
+
   private
 
   def set_atleta
@@ -77,7 +86,7 @@ class AtletasController < ApplicationController
   def atleta_params
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Atleta.column_names.reject { |col| unpermitted.include?(col) }
-    params.require(:atleta).permit(permitted.map(&:to_sym),
+    params.require(:atleta).permit(*permitted.map(&:to_sym), :ficha_assinada,
       pessoa_attributes: %i[id nome nomesocial sexo_id estado_civil_id mae pai datanascimento cpf cinrg
         orgaoemissor dataexpedicao passaporte],
       atleta_federacoes_attributes: %i[id federacao_id numero _destroy])

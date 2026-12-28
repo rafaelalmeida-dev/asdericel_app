@@ -2,10 +2,13 @@
   <span class="breadcrumb-item active"><%= t("activerecord.models.evento.other") %></span>
 <% end %>
 <%= render "shared/notice" %>
+<%= render "shared/event_management_nav" %>
 <div class="card">
   <div class="card-header d-flex">
     <%= search_form_for @q, html: { class: "d-flex gap-2" , autocomplete: "off"} do |f| %>
-      <%= f.search_field :nome_cont, class: "form-control", placeholder: t("activerecord.attributes.evento.nome") %>
+      <%= f.search_field :nome_or_evento_serie_codigo_cont, class: "form-control",
+        placeholder: "Nome ou código do evento", aria: { label: "Nome ou código do evento" } %>
+      <%= f.submit "Pesquisar", class: "btn btn-primary" %>
       <%= link_to eventos_path, class: "btn btn-outline-secondary d-flex align-items-center justify-content-center" do %>
         <i class="ph ph-x"></i>
       <% end if params[:q] %>
@@ -17,18 +20,20 @@
         <thead>
           <tr>
             <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
+            <th>Código</th>
             
               <th><%= sort_link(@q, :nome, t("activerecord.attributes.evento.nome")) %></th>
             
-              <th><%= sort_link(@q, :edicacao, t("activerecord.attributes.evento.edicacao")) %></th>
+              <th><%= sort_link(@q, :edicacao, "Edição") %></th>
+              <th>Categoria</th>
             
               <th><%= sort_link(@q, :promotor, t("activerecord.attributes.evento.promotor")) %></th>
             
               <th><%= sort_link(@q, :local, t("activerecord.attributes.evento.local")) %></th>
             
-              <th><%= sort_link(@q, :datainicio, t("activerecord.attributes.evento.datainicio")) %></th>
+              <th><%= sort_link(@q, :datainicio, "Data de início") %></th>
             
-              <th><%= sort_link(@q, :datafim, t("activerecord.attributes.evento.datafim")) %></th>
+              <th><%= sort_link(@q, :datafim, "Data de término") %></th>
             
           </tr>
         </thead>
@@ -53,17 +58,19 @@
                 </div>
               </td>
               
+                <td><%= evento.codigo %></td>
                 <td><%= evento.nome %></td>
               
                 <td><%= evento.edicacao %></td>
+                <td><%= evento.participacoes_eventos.filter_map { |p| p.categoria&.nome_exibicao }.uniq.join(", ") %></td>
               
                 <td><%= evento.promotor %></td>
               
                 <td><%= evento.local %></td>
               
-                <td><%= evento.datainicio %></td>
+                <td><%= l(evento.datainicio.to_date) if evento.datainicio %></td>
               
-                <td><%= evento.datafim %></td>
+                <td><%= l(evento.datafim.to_date) if evento.datafim %></td>
               
             </tr>
           <% end %>

@@ -1,14 +1,23 @@
 <div class="row">
+  <% if f.object.new_record? && !local_assigns[:disabled] %>
+    <div class="col-12">
+      <%= f.association :evento_serie, collection: EventoSerie.order(:nome), label: "Evento existente",
+        label_method: :rotulo, include_blank: "Criar um evento com novo código", required: false %>
+    </div>
+  <% elsif f.object.codigo %>
+    <p><strong>Código do evento</strong> <%= f.object.codigo %></p>
+  <% end %>
 
   <div class="col-12">
   
-    <%= f.input :nome, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "nome",disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :nome, required: false, hint: (f.object.new_record? ? "Obrigatório para um novo evento." : nil),
+      input_html: { disabled: local_assigns[:disabled] } %>
   
   </div>
 
   <div class="col-12">
   
-    <%= f.input :edicacao, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "edicacao",disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :edicacao, label: "Edição", input_html: { disabled: local_assigns[:disabled] } %>
   
   </div>
 
@@ -26,13 +35,15 @@
 
   <div class="col-12">
   
-    <%= f.input :datainicio, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :datainicio, as: :string, label: "Data de início",
+      input_html: { type: "date", value: f.object.datainicio&.to_date&.iso8601, disabled: local_assigns[:disabled] } %>
   
   </div>
 
   <div class="col-12">
   
-    <%= f.input :datafim, as: :string, wrapper: :vertical_form, input_html: { type: "date", class: "form-control", disabled: local_assigns[:disabled] || false } %>
+    <%= f.input :datafim, as: :string, label: "Data de término",
+      input_html: { type: "date", value: f.object.datafim&.to_date&.iso8601, disabled: local_assigns[:disabled] } %>
   
   </div>
 

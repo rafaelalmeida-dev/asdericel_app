@@ -2,10 +2,13 @@
   <span class="breadcrumb-item active"><%= t("activerecord.models.equipe.other") %></span>
 <% end %>
 <%= render "shared/notice" %>
+<%= render "shared/event_management_nav" %>
 <div class="card">
   <div class="card-header d-flex">
     <%= search_form_for @q, html: { class: "d-flex gap-2" , autocomplete: "off"} do |f| %>
-      <%= f.search_field :nome_cont, class: "form-control", placeholder: t("activerecord.attributes.equipe.nome") %>
+      <%= f.search_field :nome_or_codigo_cont, class: "form-control",
+        placeholder: "Nome ou código da equipe", aria: { label: "Nome ou código da equipe" } %>
+      <%= f.submit "Pesquisar", class: "btn btn-primary" %>
       <%= link_to equipes_path, class: "btn btn-outline-secondary d-flex align-items-center justify-content-center" do %>
         <i class="ph ph-x"></i>
       <% end if params[:q] %>
@@ -17,8 +20,10 @@
         <thead>
           <tr>
             <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
+            <th>Código</th>
             <th><%= sort_link(@q, :nome, t("activerecord.attributes.equipe.nome")) %></th>
             <th><%= sort_link(@q, :modalidade_nome, "Modalidade") %></th>
+            <th>Categoria</th>
           </tr>
         </thead>
         <tbody>
@@ -42,8 +47,10 @@
                   </div>
                 </div>
               </td>
+              <td><%= equipe.codigo %></td>
               <td><%= equipe.nome %></td>
               <td><%= equipe.modalidade&.nome %></td>
+              <td><%= equipe.categoria&.nome_exibicao %></td>
             </tr>
           <% end %>
         </tbody>

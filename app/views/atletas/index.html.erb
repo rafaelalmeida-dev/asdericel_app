@@ -5,7 +5,9 @@
 <div class="card">
   <div class="card-header d-flex">
     <%= search_form_for @q, html: { class: "d-flex gap-2" , autocomplete: "off"} do |f| %>
-      <%= f.search_field :numeroSus_cont, class: "form-control", placeholder: t("activerecord.attributes.atleta.numeroSus") %>
+      <%= f.search_field :codigo_or_pessoa_nome_or_pessoa_cpf_cont, class: "form-control",
+        placeholder: "Código, nome ou CPF", aria: { label: "Código, nome ou CPF" } %>
+      <%= f.submit "Pesquisar", class: "btn btn-primary" %>
       <%= link_to atletas_path, class: "btn btn-outline-secondary d-flex align-items-center justify-content-center" do %>
         <i class="ph ph-x"></i>
       <% end if params[:q] %>
@@ -18,17 +20,10 @@
           <tr>
             <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
             
-              <th><%= sort_link(@q, :numeroSus, t("activerecord.attributes.atleta.numeroSus")) %></th>
-            
-              <th><%= sort_link(@q, :peso, t("activerecord.attributes.atleta.peso")) %></th>
-            
-              <th><%= sort_link(@q, :altura, t("activerecord.attributes.atleta.altura")) %></th>
-            
-              <th><%= sort_link(@q, :pessoa, t("activerecord.attributes.atleta.pessoa")) %></th>
-            
-              <th><%= sort_link(@q, :camisa, t("activerecord.attributes.atleta.camisa")) %></th>
-            
-              <th><%= sort_link(@q, :calca, t("activerecord.attributes.atleta.calca")) %></th>
+              <th><%= sort_link(@q, :id, "Código") %></th>
+              <th><%= sort_link(@q, :pessoa_nome, "Nome") %></th>
+              <th><%= sort_link(@q, :pessoa_cpf, "CPF") %></th>
+              <th><%= sort_link(@q, :celular, "Contato") %></th>
             
           </tr>
         </thead>
@@ -55,17 +50,10 @@
                 </div>
               </td>
               
-                <td><%= atleta.numeroSus %></td>
-              
-                <td><%= atleta.peso %></td>
-              
-                <td><%= atleta.altura %></td>
-              
-                <td><%= atleta.pessoa %></td>
-              
-                <td><%= atleta.camisa %></td>
-              
-                <td><%= atleta.calca %></td>
+                <td><%= atleta.codigo %></td>
+                <td><%= atleta.pessoa&.nome %></td>
+                <td><%= atleta.pessoa&.cpf %></td>
+                <td><%= atleta.celular.presence || atleta.whatsapp %></td>
               
             </tr>
           <% end %>

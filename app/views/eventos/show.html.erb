@@ -2,6 +2,21 @@
   <%= content_tag(:span, link_to(t("activerecord.models.evento.other"), eventos_path, class: "text-dark"), class: "breadcrumb-item") %>
   <%= content_tag(:span, t("common.actions.#{params[:action]}"), class: "breadcrumb-item active") %>
 <% end %>
+<% if @participacoes.any? %>
+  <div class="card mt-3">
+    <div class="card-body">
+      <h6>Equipes vinculadas</h6>
+      <ul class="mb-0">
+        <% @participacoes.each do |participacao| %>
+          <li>
+            <%= link_to participacao.equipe.rotulo, participacao_evento_path(participacao) %>
+            <%= participacao.categoria&.nome_exibicao %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>
 
 <%= simple_form_for(@evento, url: "#", method: "get", html: { disabled: true }) do |f| %>
   <%= render "shared/model_errors" %>
@@ -13,11 +28,12 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "evento", f: f %>
+      <%= render "evento", f: f, disabled: true %>
+      <div class="d-flex gap-2 flex-wrap">
         <%= link_to t("common.back"), eventos_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>    
+        <%= link_to "Nova edição", new_evento_path(evento_serie_id: @evento.evento_serie_id), class: "btn btn-outline-primary" %>
+        <%= link_to "Vincular equipe", new_participacao_evento_path(evento_id: @evento.id), class: "btn btn-primary" %>
+      </div>
     </div>
   </div>
 <% end %>

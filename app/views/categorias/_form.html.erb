@@ -11,12 +11,8 @@
 
   <div class="mb-3">
     <%= form.label :nome, class: 'form-label' %>
-    <%= form.text_field :nome, class: 'form-control' %>
-  </div>
-
-  <div class="mb-3">
-    <%= form.label :sexo, class: 'form-label' %>
-    <%= form.text_field :sexo, class: 'form-control' %>
+    <%= form.text_field :nome, value: categoria.nome_exibicao, required: true, class: 'form-control' %>
+    <div class="form-text">Inclua a identificação no nome, como Infantil Feminino.</div>
   </div>
 
   <div class="mb-3">

@@ -1,0 +1,41 @@
+<%= render "shared/event_management_nav" %>
+<%= render "shared/notice" %>
+<% evento = @participacao.evento %>
+<div class="card">
+  <div class="card-body">
+    <h5><%= evento.rotulo %></h5>
+    <dl class="row">
+      <dt class="col-sm-3">Equipe</dt><dd class="col-sm-9"><%= @participacao.equipe.rotulo %></dd>
+      <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9"><%= @participacao.categoria&.nome_exibicao %></dd>
+      <dt class="col-sm-3">Promotor</dt><dd class="col-sm-9"><%= evento.promotor %></dd>
+      <dt class="col-sm-3">Local</dt><dd class="col-sm-9"><%= evento.local %></dd>
+      <dt class="col-sm-3">Início</dt><dd class="col-sm-9"><%= l(evento.datainicio.to_date) if evento.datainicio %></dd>
+      <dt class="col-sm-3">Término</dt><dd class="col-sm-9"><%= l(evento.datafim.to_date) if evento.datafim %></dd>
+      <dt class="col-sm-3">Classificação</dt><dd class="col-sm-9"><%= @participacao.classificacao %></dd>
+    </dl>
+    <h6>Atletas e comissão técnica desta participação</h6>
+    <% if @participacao.elenco.present? %>
+      <ul>
+        <% @participacao.elenco.each do |membro| %>
+          <li><%= membro.fetch("nome") %> · <%= membro.fetch("funcao") %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>Nenhum membro registrado nesta participação.</p>
+    <% end %>
+    <% if @participacao.observacoes.present? %>
+      <h6>Observações</h6>
+      <%= simple_format(@participacao.observacoes) %>
+    <% end %>
+    <% if @participacao.anexos.attached? %>
+      <h6>Fotos e vídeos</h6>
+      <ul>
+        <% @participacao.anexos.each do |anexo| %>
+          <li><%= link_to anexo.filename.to_s, anexo_participacao_evento_path(@participacao, anexo_id: anexo.id) %></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <%= link_to "Editar participação", edit_participacao_evento_path(@participacao), class: "btn btn-primary" %>
+    <%= link_to "Voltar", participacoes_eventos_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>

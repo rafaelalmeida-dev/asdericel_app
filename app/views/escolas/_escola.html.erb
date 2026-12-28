@@ -8,7 +8,11 @@
 
   <div class="col-12">
   
-    <%= f.input :inep, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "inep",disabled: local_assigns[:disabled] } %>
+    <%= f.input :inep, hint: "Instituições de educação básica", input_html: { disabled: local_assigns[:disabled] } %>
+  </div>
+
+  <div class="col-12">
+    <%= f.input :emec, hint: "Instituições de ensino superior", input_html: { disabled: local_assigns[:disabled] } %>
   
   </div>
 

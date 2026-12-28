@@ -26,22 +26,33 @@ class RelatoriosController < ApplicationController
   end
 
   def atletas_tecnicos
-    @filters = report_filters(:pessoa_nome_or_pessoa_cpf_cont, :modalidade_id_eq, :categoria_id_eq, :funcao_id_eq, :ativo_eq)
-    @q = Vinculo.ransack(@filters)
-    vinculos = @q.result.includes(:modalidade, :categoria, :sexo, :funcao, :federacao, pessoa: :sexo).order(:id)
-    @report = TabularReport.new(
-      title: "Atletas, técnicos e demais funções por categoria",
-      headers: ["Pessoa", "CPF", "Modalidade", "Categoria", "Sexo", "Função", "Federação", "Situação"],
-      rows: vinculos.map do |vinculo|
-        pessoa = vinculo.pessoa
+    campos_vinculo = %i[pessoa_nome_or_pessoa_cpf_cont modalidade_id_eq categoria_id_eq funcao_id_eq ativo_eq]
+    @filters = report_filters(*campos_vinculo, :camisa_id_eq, :calca_id_eq)
+    @q = Vinculo.ransack(@filters.slice(*campos_vinculo.map(&:to_s)))
+    @report = RelatorioAtletasTecnicos.new(@q.result, @filters).relatorio
+    respond_with_report("atletas-tecnicos-por-categoria")
+  end
+
+  def eventos
+    @filters = report_filters(:nome_or_evento_serie_codigo_cont)
+    @q = Evento.ransack(@filters)
+    eventos = @q.result.includes(:evento_serie, participacoes_eventos: %i[equipe categoria]).order(:datainicio, :id)
+    rows = eventos.flat_map do |evento|
+      periodo = [evento.datainicio, evento.datafim].compact.map { |data| format_date(data.to_date) }.uniq.join(" a ")
+      participacoes = evento.participacoes_eventos.presence || [nil]
+      participacoes.map do |participacao|
         [
-          pessoa&.nome, pessoa&.cpf, vinculo.modalidade&.nome, vinculo.categoria&.nome,
-          (vinculo.sexo || pessoa&.sexo)&.nome, vinculo.funcao&.nome, vinculo.federacao&.nome,
-          vinculo.ativo? ? "Ativo" : "Inativo"
+          evento.codigo, evento.nome, evento.edicacao, participacao&.categoria&.nome_exibicao,
+          participacao&.equipe&.rotulo, periodo, evento.promotor, evento.local, participacao&.classificacao
         ]
       end
+    end
+    @report = TabularReport.new(
+      title: "Relatório de eventos",
+      headers: ["Código", "Evento", "Edição", "Categoria", "Equipe", "Período", "Promotor", "Local", "Classificação"],
+      rows: rows
     )
-    respond_with_report("atletas-tecnicos-por-categoria")
+    respond_with_report("relatorio-eventos")
   end
 
   private

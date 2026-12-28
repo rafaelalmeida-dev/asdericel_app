@@ -1,0 +1,10 @@
+<nav aria-label="Gerenciamento de Eventos" class="mb-3">
+  <h4>Gerenciamento de Eventos</h4>
+  <div class="nav nav-tabs">
+    <% [["Equipes", equipes_path, "equipes"], ["Eventos", eventos_path, "eventos"],
+        ["Vincular Eventos", participacoes_eventos_path, "participacoes_eventos"]].each do |label, path, area| %>
+      <%= link_to label, path, class: class_names("nav-link", active: controller_name == area),
+        aria: { current: ("page" if controller_name == area) } %>
+    <% end %>
+  </div>
+</nav>

@@ -25,6 +25,7 @@ class Associado < ApplicationRecord
 
   validates :tipo_socio, inclusion: { in: TIPOS_SOCIO }, allow_blank: true
   validates :whatsapp, length: { maximum: 30 }, allow_blank: true
+  validate :cpf_obrigatorio, if: -> { new_record? || will_save_change_to_pessoa_id? || pessoa&.will_save_change_to_cpf? }
 
   before_validation :preencher_data_cadastro
 
@@ -52,5 +53,11 @@ class Associado < ApplicationRecord
     %w[
       pessoa
     ]
+  end
+
+  private
+
+  def cpf_obrigatorio
+    errors.add(:"pessoa.cpf", :blank) if pessoa&.cpf.blank?
   end
 end

@@ -55,22 +55,9 @@
       <% end %>
     </li>
     <li class="menu-item">
-      <%= link_to equipes_path, class: "menu-link" do %>
-        <i class="menu-icon tf-icons bx bx-layout"></i>
-        <div class="menu-title">Equipes</div>
-      <% end %>
-    </li>
-    <li class="menu-item">
-      <%= link_to escolas_path, class: "menu-link" do %>
-        <i class="menu-icon tf-icons bx bx-layout"></i>
-        <div class="menu-title">Escolas</div>
-      <% end %>
-    </li>
-  
-    <li class="menu-item">
       <%= link_to eventos_path, class: "menu-link" do %>
-        <i class="menu-icon tf-icons bx bx-layout"></i>
-        <div class="menu-title">Eventos</div>
+        <i class="menu-icon tf-icons bx bx-calendar"></i>
+        <div class="menu-title">Gerenciamento de Eventos</div>
       <% end %>
     </li>
     <% end %>
@@ -116,6 +103,9 @@
         <i class="bx bx-chevron-down ms-2 collapse-toggle"></i>
       </a>
       <ul class="collapse list-unstyled ps-4 mt-1" id="submenuLayouts">
+        <li class="menu-item">
+          <%= link_to "Instituições", escolas_path, class: "menu-link" %>
+        </li>
         <li class="menu-item">
           <%= link_to ensinos_path, class:"menu-link" do %>
             <div data-i18n="Without menu">Ensino</div>
