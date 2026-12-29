@@ -1,4 +1,3 @@
-<%= render "shared/event_management_nav" %>
 <%= render "shared/notice" %>
 <div class="card">
   <div class="card-header d-flex flex-wrap justify-content-between gap-2">
@@ -9,19 +8,28 @@
     </div>
   </div>
   <div class="table-responsive">
-    <table class="table table-striped">
-      <thead><tr><th>Evento e edição</th><th>Equipe</th><th>Categoria</th><th>Classificação</th></tr></thead>
+    <table class="table table-sm table-bordered table-striped">
+      <thead>
+        <tr>
+          <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
+          <th>Evento e edição</th><th>Equipe</th><th>Categoria</th><th>Classificação</th>
+        </tr>
+      </thead>
       <tbody>
         <% @participacoes.each do |participacao| %>
           <tr>
-            <td><%= link_to participacao.evento.rotulo, participacao_evento_path(participacao) %></td>
+            <%= render "shared/row_actions" do %>
+              <%= link_to t("common.actions.show"), participacao_evento_path(participacao), class: "dropdown-item" %>
+              <%= link_to t("common.actions.edit"), edit_participacao_evento_path(participacao), class: "dropdown-item" %>
+            <% end %>
+            <td><%= participacao.evento.rotulo %></td>
             <td><%= participacao.equipe.rotulo %></td>
             <td><%= participacao.categoria&.nome_exibicao %></td>
             <td><%= participacao.classificacao %></td>
           </tr>
         <% end %>
         <% if @participacoes.empty? %>
-          <tr><td colspan="4">Nenhuma participação registrada.</td></tr>
+          <tr><td colspan="5">Nenhuma participação registrada.</td></tr>
         <% end %>
       </tbody>
     </table>

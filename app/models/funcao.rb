@@ -8,6 +8,7 @@
 # Adicione aqui quaisquer métodos ou validações abaixo
 class Funcao < ApplicationRecord
   include Datafilter
+  has_many :vinculos, dependent: :restrict_with_error
 
 
   # Permitir os atributos buscáveis pelo Ransack

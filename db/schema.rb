@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -211,6 +211,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
     t.bigint "vinculo_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
     t.index ["equipe_id", "vinculo_id"], name: "index_equipe_comissoes_on_equipe_id_and_vinculo_id", unique: true
     t.index ["equipe_id"], name: "index_equipe_comissoes_on_equipe_id"
     t.index ["vinculo_id"], name: "index_equipe_comissoes_on_vinculo_id"
@@ -257,6 +258,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
     t.string "nome", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
   end
 
   create_table "eventos", force: :cascade do |t|
@@ -313,6 +315,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
     t.boolean "destaque", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
     t.index ["categoria"], name: "index_noticias_on_categoria"
     t.index ["data_publicacao"], name: "index_noticias_on_data_publicacao"
     t.index ["destaque"], name: "index_noticias_on_destaque"
@@ -336,6 +339,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_160000) do
     t.jsonb "elenco", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
     t.index ["categoria_id"], name: "index_participacoes_eventos_on_categoria_id"
     t.index ["equipe_id"], name: "index_participacoes_eventos_on_equipe_id"
     t.index ["evento_id", "equipe_id"], name: "index_participacoes_eventos_on_evento_id_and_equipe_id", unique: true

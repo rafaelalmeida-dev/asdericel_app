@@ -8,6 +8,8 @@
 # Adicione aqui quaisquer métodos ou validações abaixo
 class Sexo < ApplicationRecord
   include Datafilter
+  has_many :pessoas, dependent: :restrict_with_error
+  has_many :vinculos, dependent: :restrict_with_error
 
 
   # Permitir os atributos buscáveis pelo Ransack

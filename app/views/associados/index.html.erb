@@ -28,26 +28,17 @@
         <tbody>
           <% @associados.each do |associado| %>
             <tr>
-              <td class="text-center">
-                <div class="dropdown-toggle">
-                  <a href="#" class="text-body dropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="ph ph-gear"></i>
-                  </a>
-                  <div class="dropdown-menu">
-                    <div class="dropdown-header"><%= t("common.table_dropdown_options") %></div>
-                    <%= link_to content_tag(:i, "", class: "ph ph-eye me-2") + t("common.actions.show"), associado_path(associado), class: "dropdown-item" %>
-                    <%= link_to content_tag(:i, "", class: "ph ph-pen me-2") + t("common.actions.edit"), edit_associado_path(associado), class: "dropdown-item" %>
-                    <%= form_for associado, method: :delete do |f| %>
-                      <button class="dropdown-item hand-pointer" data-confirm-delete="<%= associado_path(associado) %>" data-csrf-token="<%= form_authenticity_token %>">
-                        <i class="ph ph-trash-simple me-2"></i><%= t("common.actions.delete") %>
-                      </button>
-                    <% end %>
-                  </div>
-                </div>
-              </td>
-              <td><%= associado.pessoa.nome %></td>
-              <td><%= associado.pessoa.cpf %></td>
-              <td><%= associado.pessoa.datanascimento%></td>
+              <%= render "shared/row_actions" do %>
+                <%= link_to t("common.actions.show"), associado_path(associado), class: "dropdown-item" %>
+                <%= link_to t("common.actions.edit"), edit_associado_path(associado), class: "dropdown-item" %>
+                <% if associado.ativo? %>
+                  <%= button_to "Inativar", inativar_associado_path(associado), method: :patch,
+                    class: "dropdown-item text-danger", data: { confirm_action: "Inativar este associado?" } %>
+                <% end %>
+              <% end %>
+              <td><%= associado.pessoa&.nome %></td>
+              <td><%= associado.pessoa&.cpf %></td>
+              <td><%= associado.pessoa&.datanascimento %></td>
               <td><%= associado.tipo_socio %></td>
               <td><%= associado.whatsapp %></td>
               <td><%= associado.ativo? ? "Ativo" : "Inativo" %></td>

@@ -19,6 +19,7 @@
     <table class="table table-bordered table-striped">
       <thead>
         <tr>
+          <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
           <th>Nome</th>
           <th>Modalidade</th>
           <th>Categoria</th>
@@ -26,12 +27,19 @@
           <th>Data de início</th>
           <th>Data de fim</th>
           <th>Situação</th>
-          <th class="text-center">Ações</th>
         </tr>
       </thead>
       <tbody>
         <% @vinculos.each do |vinculo| %>
           <tr>
+            <%= render "shared/row_actions" do %>
+              <%= link_to t("common.actions.show"), vinculo_path(vinculo), class: "dropdown-item" %>
+              <%= link_to "Editar", edit_vinculo_path(vinculo), class: "dropdown-item" %>
+              <% if vinculo.ativo? %>
+                <%= button_to "Inativar", vinculo_path(vinculo), method: :delete, class: "dropdown-item text-danger",
+                  data: { confirm_action: "Inativar este vínculo?" } %>
+              <% end %>
+            <% end %>
             <td><%= vinculo.pessoa.nome %></td>
             <td><%= vinculo.modalidade %></td>
             <td><%= vinculo.categoria %></td>
@@ -39,12 +47,6 @@
             <td><%= l(vinculo.data_inicio) if vinculo.data_inicio %></td>
             <td><%= l(vinculo.data_fim) if vinculo.data_fim %></td>
             <td><%= vinculo.ativo? ? "Ativo" : "Inativo" %></td>
-            <td class="text-center">
-              <%= link_to "Editar", edit_vinculo_path(vinculo), class: "btn btn-sm btn-outline-primary" %>
-              <%= button_to "Desativar", vinculo_path(vinculo), method: :delete,
-                class: "btn btn-sm btn-outline-danger d-inline",
-                form: { class: "d-inline", data: { turbo_confirm: "Desativar este vínculo?" } } if vinculo.ativo? %>
-            </td>
           </tr>
         <% end %>
       </tbody>

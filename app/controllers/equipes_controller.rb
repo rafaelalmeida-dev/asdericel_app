@@ -23,6 +23,7 @@ class EquipesController < ApplicationController
       .where.not(id: @equipe.atleta_equipes.where.not(atleta_id: nil).select(:atleta_id)).order("pessoas.nome")
     @atleta_equipes = @equipe.atleta_equipes.includes(atleta: :pessoa)
     @comissoes = @equipe.equipe_comissoes.includes(vinculo: %i[pessoa funcao])
+    @participacoes = @equipe.participacoes_eventos.includes(evento: :evento_serie).order(id: :desc)
     @vinculos_disponiveis = @equipe.vinculos_de_comissao
       .where.not(id: @equipe.equipe_comissoes.select(:vinculo_id)).includes(:pessoa, :funcao)
     add_breadcrumb "Atletas e comissão técnica"
@@ -92,7 +93,7 @@ class EquipesController < ApplicationController
     end
     return render json: { error: "Registro não encontrado" }, status: :not_found unless atleta_equipe
 
-    atleta_equipe.update!(deleted_at: Time.current)
+    atleta_equipe.destroy!
     if params[:atleta_equipe_id].present? && !request.format.json?
       redirect_to atletas_equipe_path(atleta_equipe.equipe_id), notice: "Atleta removido da equipe.", status: :see_other
     else
@@ -101,8 +102,16 @@ class EquipesController < ApplicationController
   end
 
   def adicionar_comissao
-    membro = @equipe.equipe_comissoes.build(vinculo_id: params[:vinculo_id])
-    salvo = @equipe.with_lock { membro.save }
+    membro = @equipe.with_lock do
+      registro = @equipe.equipe_comissoes.with_deleted.find_or_initialize_by(vinculo_id: params[:vinculo_id])
+      if registro.new_record? || registro.deleted_at?
+        registro.update(deleted_at: nil)
+      else
+        registro.errors.add(:base, "O vínculo já está na comissão técnica.")
+      end
+      registro
+    end
+    salvo = membro.persisted? && membro.errors.empty?
     mensagem = salvo ? { notice: "Membro da comissão adicionado." } : { alert: membro.errors.full_messages.to_sentence }
     redirect_to atletas_equipe_path(@equipe), flash: mensagem, status: :see_other
   end

@@ -1,4 +1,6 @@
 class EventoSerie < ApplicationRecord
+  include Datafilter
+
   self.table_name = "evento_series"
 
   has_many :eventos, dependent: :restrict_with_error

@@ -22,7 +22,9 @@
 class Pessoa < ApplicationRecord
   include Datafilter
 
-  has_one :associado
+  has_one :associado, dependent: :restrict_with_error
+  has_many :atletas, dependent: :restrict_with_error
+  has_many :dirigentes, dependent: :restrict_with_error
   has_many :vinculos, dependent: :restrict_with_error
 
   scope :aptas_para_vinculo, -> {

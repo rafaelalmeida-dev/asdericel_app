@@ -12,7 +12,7 @@ class ParticipacoesEventosController < ApplicationController
   end
 
   def new
-    @participacao = ParticipacaoEvento.new(evento_id: params[:evento_id])
+    @participacao = ParticipacaoEvento.new(evento_id: params[:evento_id], equipe_id: params[:equipe_id])
   end
 
   def edit

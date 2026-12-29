@@ -1,4 +1,6 @@
 class ParticipacaoEvento < ApplicationRecord
+  include Datafilter
+
   self.table_name = "participacoes_eventos"
 
   belongs_to :evento

@@ -27,7 +27,8 @@ class AsdericelEventManagementTest < ActionDispatch::IntegrationTest
     get eventos_path, params: { q: { nome_or_evento_serie_codigo_cont: @evento.codigo } }
     assert_response :success
     assert_select "tbody tr", count: 2
-    assert_select "nav[aria-label='Gerenciamento de Eventos'] a", text: "Vincular Eventos"
+    assert_select "nav[aria-label='Gerenciamento de Eventos'] a strong", text: "Vincular Eventos"
+    assert_select "nav[aria-label='Gerenciamento de Eventos'] a[aria-current=page] strong", text: "Eventos"
   end
 
   test "a participation records athletes and technical staff and preserves the roster" do
@@ -47,9 +48,23 @@ class AsdericelEventManagementTest < ActionDispatch::IntegrationTest
     assert_equal @equipe.categoria, registro.categoria
     assert_equal ["Atleta Teste", "Treinador Teste"], registro.elenco.map { |membro| membro.fetch("nome") }
 
-    delete remover_comissao_equipe_path(@equipe), params: { comissao_id: @equipe.equipe_comissoes.first.id }
+    inscricao = @equipe.equipe_comissoes.first
+    assert_no_difference("EquipeComissao.with_deleted.count") do
+      delete remover_comissao_equipe_path(@equipe), params: { comissao_id: inscricao.id }
+    end
+    assert_nil @equipe.equipe_comissoes.find_by(id: inscricao.id)
     patch participacao_evento_path(registro), params: { participacao_evento: { classificacao: "1º lugar" } }
     assert_equal 2, registro.reload.elenco.size
+    assert_no_difference("EquipeComissao.with_deleted.count") do
+      post adicionar_comissao_equipe_path(@equipe), params: { vinculo_id: vinculo.id }
+    end
+    assert_equal inscricao.id, @equipe.equipe_comissoes.first.id
+    get atletas_equipe_path(@equipe)
+    assert_response :success
+    assert_select "a[href=?]", new_participacao_evento_path(equipe_id: @equipe.id), text: "Vincular a evento"
+    get participacoes_eventos_path
+    assert_select "thead th", text: "Ações"
+    assert_select "tbody button[data-bs-toggle=dropdown]"
     get eventos_relatorios_path(format: :csv), params: { q: { nome_or_evento_serie_codigo_cont: @evento.codigo } }
     assert_response :success
     linha = CSV.parse(response.body, headers: true).first

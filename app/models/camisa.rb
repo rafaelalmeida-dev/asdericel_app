@@ -8,6 +8,8 @@
 # Adicione aqui quaisquer métodos ou validações abaixo
 class Camisa < ApplicationRecord
   include Datafilter
+  has_many :atletas, dependent: :restrict_with_error
+  has_many :dirigentes, dependent: :restrict_with_error
 
 
   # Permitir os atributos buscáveis pelo Ransack

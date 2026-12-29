@@ -1,0 +1,55 @@
+.event-management-nav__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.event-management-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 4.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d9dfec;
+  border-radius: 0.5rem;
+  color: #33415f;
+}
+
+.event-management-nav__link:hover,
+.event-management-nav__link.active {
+  border-color: #6764d9;
+  background: #eeedff;
+  color: #332b91;
+}
+
+.event-management-nav__link:focus-visible {
+  outline: 2px solid #4540bc;
+  outline-offset: 2px;
+}
+
+.event-management-nav__link i {
+  flex: none;
+  font-size: 1.3rem;
+}
+
+.event-management-nav__link small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 575.98px) {
+  .event-management-nav__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 4rem;
+    padding: 0.4rem 0.3rem;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .event-management-nav__link small {
+    display: none;
+  }
+}

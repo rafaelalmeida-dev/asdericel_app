@@ -1,6 +1,11 @@
-<%= render "shared/event_management_nav" %>
 <%= render "shared/notice" %>
-<h5><%= @equipe.rotulo %></h5>
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h2 class="h5 mb-1"><%= @equipe.rotulo %></h2>
+    <div class="text-muted"><%= [@equipe.modalidade&.nome, @equipe.categoria&.nome_exibicao].compact.join(" · ") %></div>
+  </div>
+  <%= link_to "Vincular a evento", new_participacao_evento_path(equipe_id: @equipe.id), class: "btn btn-primary" %>
+</div>
 
 <div class="card my-3">
   <div class="card-body">
@@ -10,15 +15,25 @@
         prompt: "Selecione um atleta", class: "form-select", required: true, aria: { label: "Atleta" } %>
       <%= submit_tag "Adicionar atleta", class: "btn btn-primary" %>
     <% end %>
-    <ul class="list-group">
-      <% @atleta_equipes.each do |registro| %>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <span><%= registro.atleta&.codigo %> · <%= registro.atleta&.pessoa&.nome || "Cadastro indisponível" %></span>
-          <%= button_to "Remover", remover_atleta_equipe_path(@equipe), method: :delete,
-            params: { atleta_equipe_id: registro.id }, class: "btn btn-sm btn-outline-danger" %>
-        </li>
-      <% end %>
-    </ul>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered table-striped">
+        <thead><tr><th class="text-center col-1">Ações</th><th>Código</th><th>Nome</th></tr></thead>
+        <tbody>
+          <% @atleta_equipes.each do |registro| %>
+            <tr>
+              <%= render "shared/row_actions" do %>
+                <%= button_to "Remover da equipe", remover_atleta_equipe_path(@equipe), method: :delete,
+                  params: { atleta_equipe_id: registro.id }, class: "dropdown-item text-danger",
+                  data: { confirm_action: "Remover este atleta da equipe?" } %>
+              <% end %>
+              <td><%= registro.atleta&.codigo %></td>
+              <td><%= registro.atleta&.pessoa&.nome || "Cadastro indisponível" %></td>
+            </tr>
+          <% end %>
+          <% if @atleta_equipes.empty? %><tr><td colspan="3">Nenhum atleta vinculado.</td></tr><% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 
@@ -31,18 +46,48 @@
         prompt: "Selecione um vínculo ativo", class: "form-select", required: true, aria: { label: "Vínculo da comissão" } %>
       <%= submit_tag "Adicionar à comissão", class: "btn btn-primary" %>
     <% end %>
-    <ul class="list-group">
-      <% @comissoes.each do |registro| %>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <span>
-            <%= registro.vinculo&.pessoa&.nome || "Cadastro indisponível" %>
-            <% if registro.vinculo %>· <%= registro.vinculo.funcao&.nome %><% end %>
-            <% unless registro.vinculo&.ativo? %><span class="text-muted">(vínculo inativo)</span><% end %>
-          </span>
-          <%= button_to "Remover", remover_comissao_equipe_path(@equipe), method: :delete,
-            params: { comissao_id: registro.id }, class: "btn btn-sm btn-outline-danger" %>
-        </li>
-      <% end %>
-    </ul>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered table-striped">
+        <thead><tr><th class="text-center col-1">Ações</th><th>Nome</th><th>Função</th><th>Situação</th></tr></thead>
+        <tbody>
+          <% @comissoes.each do |registro| %>
+            <tr>
+              <%= render "shared/row_actions" do %>
+                <%= button_to "Remover da comissão", remover_comissao_equipe_path(@equipe), method: :delete,
+                  params: { comissao_id: registro.id }, class: "dropdown-item text-danger",
+                  data: { confirm_action: "Remover este membro da comissão técnica?" } %>
+              <% end %>
+              <td><%= registro.vinculo&.pessoa&.nome || "Cadastro indisponível" %></td>
+              <td><%= registro.vinculo&.funcao&.nome %></td>
+              <td><%= registro.vinculo&.ativo? ? "Ativo" : "Vínculo inativo" %></td>
+            </tr>
+          <% end %>
+          <% if @comissoes.empty? %><tr><td colspan="4">Nenhum membro vinculado.</td></tr><% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body">
+    <h6>Eventos da equipe</h6>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered table-striped">
+        <thead><tr><th class="text-center col-1">Ações</th><th>Evento e edição</th><th>Classificação</th></tr></thead>
+        <tbody>
+          <% @participacoes.each do |participacao| %>
+            <tr>
+              <%= render "shared/row_actions" do %>
+                <%= link_to "Ver participação", participacao_evento_path(participacao), class: "dropdown-item" %>
+              <% end %>
+              <td><%= participacao.evento.rotulo %></td>
+              <td><%= participacao.classificacao %></td>
+            </tr>
+          <% end %>
+          <% if @participacoes.empty? %><tr><td colspan="3">A equipe ainda não está vinculada a um evento.</td></tr><% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>

@@ -12,6 +12,7 @@
 # Adicione aqui quaisquer métodos ou validações abaixo
 class Escola < ApplicationRecord
   include Datafilter
+  has_many :atletas, dependent: :restrict_with_error
 
 
   # Permitir os atributos buscáveis pelo Ransack

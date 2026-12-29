@@ -61,16 +61,64 @@ class AsdericelRegistrationChangesTest < ActionDispatch::IntegrationTest
     assert_equal :externo, @externo.role.access_type
   end
 
-  test "associated registration persists civil status and keeps known name optional" do
+  test "associated registration persists civil status and hides the known name" do
     sign_in @admin
+    @pessoa.update!(nomeconhecido: "Valor legado")
     outro_estado = EstadoCivil.create!(nome: "Casada")
     patch associado_path(@socia), params: {
-      associado: { pessoa_attributes: { id: @pessoa.id, estado_civil_id: outro_estado.id, nomeconhecido: "" } }
+      associado: { pessoa_attributes: { id: @pessoa.id, estado_civil_id: outro_estado.id, nomeconhecido: "Ignorar" } }
     }
     assert_redirected_to associados_path
     assert_equal outro_estado, @pessoa.reload.estado_civil
+    assert_equal "Valor legado", @pessoa.nomeconhecido
     get edit_associado_path(@socia)
-    assert_select "label", text: "Nome conhecido (opcional)"
+    assert_select 'input[name="associado[pessoa_attributes][nomeconhecido]"]', count: 0
+  end
+
+  test "submitting an empty associated registration renders validation errors without creating records" do
+    sign_in @admin
+    [{}, { associado: {} }, { associado: { pessoa_attributes: { nome: "", cpf: "", sexo_id: "", estado_civil_id: "" } } }].each do |payload|
+      assert_no_difference(["Associado.count", "Pessoa.count"]) do
+        post associados_path, params: payload
+      end
+      assert_response :unprocessable_entity
+      assert_select ".alert" do
+        assert_select "li", text: /CPF/i
+        assert_select "li", text: /nome/i
+      end
+      assert_select 'input[name="associado[pessoa_attributes][nome]"]'
+    end
+  end
+
+  test "the associated actions menu inactivates the existing registration" do
+    sign_in @admin
+    get associados_path
+    assert_select "tbody button[data-bs-toggle=dropdown]"
+    assert_select "form[action=?] button", inativar_associado_path(@socia), text: "Inativar"
+    assert_no_difference("Associado.with_deleted.count") { patch inativar_associado_path(@socia) }
+    assert_redirected_to associados_path
+    assert_not @socia.reload.ativo?
+    assert_nil @socia.deleted_at
+    get associados_path
+    assert_select "tbody td", text: "Inativo"
+  end
+
+  test "archiving news retains the record and its attachment and removes the public page" do
+    sign_in @admin
+    noticia = Noticia.create!(titulo: "Notícia de teste", conteudo: "Texto", categoria: "FUTSAL",
+      data_publicacao: Date.current)
+    File.open(Rails.root.join("app/assets/images/Logo2024.png"), "rb") do |photo|
+      noticia.imagem_upload.attach(io: photo, filename: "logo.png", content_type: "image/png")
+    end
+
+    assert_no_difference(["Noticia.with_deleted.count", "ActiveStorage::Attachment.count"]) do
+      delete noticia_path(noticia)
+    end
+    assert_redirected_to noticias_path
+    assert_nil Noticia.find_by(id: noticia.id)
+    assert Noticia.with_deleted.find(noticia.id).imagem_upload.attached?
+    get noticia_publico_path(noticia)
+    assert_response :not_found
   end
 
   test "deactivated link stays visible and a standalone person cannot be linked" do

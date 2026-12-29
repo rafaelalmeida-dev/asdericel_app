@@ -10,7 +10,9 @@
 class Federacao < ApplicationRecord
   include Datafilter
 
-  has_many :atleta_federacoes
+  has_many :atleta_federacoes, dependent: :restrict_with_error
+  has_many :dirigentes, dependent: :restrict_with_error
+  has_many :vinculos, dependent: :restrict_with_error
   has_many :atletas, through: :atleta_federacoes
 
   # Permitir os atributos buscáveis pelo Ransack

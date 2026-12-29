@@ -1,5 +1,6 @@
 class Role < ApplicationRecord
   include Datafilter
+  has_many :users, dependent: :restrict_with_error
   validates :nome, presence: true, uniqueness: true
 
   def access_type

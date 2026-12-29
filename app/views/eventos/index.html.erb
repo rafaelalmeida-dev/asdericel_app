@@ -2,7 +2,6 @@
   <span class="breadcrumb-item active"><%= t("activerecord.models.evento.other") %></span>
 <% end %>
 <%= render "shared/notice" %>
-<%= render "shared/event_management_nav" %>
 <div class="card">
   <div class="card-header d-flex">
     <%= search_form_for @q, html: { class: "d-flex gap-2" , autocomplete: "off"} do |f| %>
@@ -49,6 +48,8 @@
                     <div class="dropdown-header"><%= t("common.table_dropdown_options") %></div>
                     <%= link_to content_tag(:i, "", class: "ph ph-eye me-2") + t("common.actions.show"), evento_path(evento), class: "dropdown-item" %>
                     <%= link_to content_tag(:i, "", class: "ph ph-pen me-2") + t("common.actions.edit"), edit_evento_path(evento), class: "dropdown-item" %>
+                    <%= link_to "Nova edição", new_evento_path(evento_serie_id: evento.evento_serie_id), class: "dropdown-item" %>
+                    <%= link_to "Vincular equipe", new_participacao_evento_path(evento_id: evento.id), class: "dropdown-item" %>
                     <%= form_for evento, method: :delete do |f| %>
                       <button class="dropdown-item hand-pointer" data-confirm-delete="<%= evento_path(evento) %>" data-csrf-token="<%= form_authenticity_token %>">
                         <i class="ph ph-trash-simple me-2"></i><%= t("common.actions.delete") %>

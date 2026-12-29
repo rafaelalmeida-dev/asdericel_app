@@ -13,6 +13,7 @@ class Categoria < ApplicationRecord
 
   has_and_belongs_to_many :modalidades
   has_many :equipes, dependent: :restrict_with_error
+  has_many :vinculos, dependent: :restrict_with_error
   has_many :participacoes_eventos, class_name: "ParticipacaoEvento", dependent: :restrict_with_error
   validates :nome, presence: true
 

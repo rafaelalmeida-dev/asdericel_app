@@ -1,28 +1,32 @@
 <h1><%= t('activerecord.models.categoria.other') %></h1>
 
-<%= link_to t('common.new'), new_categoria_path, class: 'btn btn-primary mb-3' %>
+<%= render "shared/notice" %>
+<%= link_to t('common.actions.new'), new_categoria_path, class: 'btn btn-primary mb-3' %>
 
-<table class="table table-striped">
+<div class="table-responsive">
+<table class="table table-sm table-bordered table-striped">
   <thead>
     <tr>
+      <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
       <th><%= Categoria.human_attribute_name(:nome) %></th>
       <th><%= Categoria.human_attribute_name(:idade_minima) %></th>
       <th><%= Categoria.human_attribute_name(:idade_maxima) %></th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
     <% @categorias.each do |categoria| %>
       <tr>
+        <%= render "shared/row_actions" do %>
+          <%= link_to t("common.actions.show"), categoria_path(categoria), class: "dropdown-item" %>
+          <%= link_to t("common.actions.edit"), edit_categoria_path(categoria), class: "dropdown-item" %>
+          <%= button_to "Arquivar", categoria_path(categoria), method: :delete, class: "dropdown-item text-danger",
+            data: { confirm_action: "Arquivar esta categoria?" } %>
+        <% end %>
         <td><%= categoria.nome_exibicao %></td>
         <td><%= categoria.idade_minima %></td>
         <td><%= categoria.idade_maxima %></td>
-        <td>
-          <%= link_to t('common.actions.show'), categoria_path(categoria), class: 'btn btn-outline-secondary btn-sm' %>
-          <%= link_to t('common.actions.edit'), edit_categoria_path(categoria), class: 'btn btn-outline-primary btn-sm' %>
-          <%= link_to t('common.actions.destroy'), categoria_path(categoria), method: :delete, data: { confirm: t('common.confirm') }, class: 'btn btn-outline-danger btn-sm' %>
-        </td>
       </tr>
     <% end %>
   </tbody>
 </table>
+</div>

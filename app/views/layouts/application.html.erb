@@ -27,6 +27,7 @@
           <%= render "shared/navbar" %>
           <div class="content">
             <div class="container-xxl flex-grow-1 container-p-y">
+              <%= render "shared/event_management_nav" if %w[equipes eventos participacoes_eventos].include?(controller_name) %>
               <%= yield :context_nav %>
               <div class="content">
                 <%= yield %>

@@ -12,11 +12,10 @@
       </h5>
     </div>
     <div class="card-body">
-      <form>
-        <%= render "associado", f: f , disabled: true %>
-        <%= link_to t("common.back"), associados_path, class: "btn btn-outline-secondary" %>
-        <%= btn_submit(f) %>
-      </form>
+      <fieldset disabled>
+        <%= render "associado", f: f, disabled: true %>
+      </fieldset>
+      <%= link_to t("common.back"), associados_path, class: "btn btn-outline-secondary" %>
     </div>
   </div>
 <% end %>

@@ -14,9 +14,10 @@
     </div>
     <div class="card-body">
       <%= render "equipe", f: f, disabled: true %>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-2 flex-wrap">
         <%= link_to t("common.back"), equipes_path, class: "btn btn-outline-secondary" %>
-        <%= link_to "Atletas e comissão técnica", atletas_equipe_path(@equipe), class: "btn btn-primary" %>
+        <%= link_to "Gerenciar elenco", atletas_equipe_path(@equipe), class: "btn btn-primary" %>
+        <%= link_to "Vincular a evento", new_participacao_evento_path(equipe_id: @equipe.id), class: "btn btn-outline-primary" %>
       </div>
     </div>
   </div>

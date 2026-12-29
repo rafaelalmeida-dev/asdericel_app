@@ -1,10 +1,18 @@
-<nav aria-label="Gerenciamento de Eventos" class="mb-3">
-  <h4>Gerenciamento de Eventos</h4>
-  <div class="nav nav-tabs">
-    <% [["Equipes", equipes_path, "equipes"], ["Eventos", eventos_path, "eventos"],
-        ["Vincular Eventos", participacoes_eventos_path, "participacoes_eventos"]].each do |label, path, area| %>
-      <%= link_to label, path, class: class_names("nav-link", active: controller_name == area),
-        aria: { current: ("page" if controller_name == area) } %>
-    <% end %>
+<nav aria-label="Gerenciamento de Eventos" class="event-management-nav card mb-3">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Gerenciamento de Eventos</h1>
+    <div class="event-management-nav__links">
+      <% [
+        ["Equipes", "Atletas e comissão técnica", "ph-users-three", equipes_path, "equipes"],
+        ["Eventos", "Cadastro e edições", "ph-calendar", eventos_path, "eventos"],
+        ["Vincular Eventos", "Equipes inscritas por edição", "ph-link", participacoes_eventos_path, "participacoes_eventos"]
+      ].each do |label, description, icon, path, area| %>
+        <%= link_to path, class: class_names("event-management-nav__link", active: controller_name == area),
+          aria: { current: ("page" if controller_name == area) } do %>
+          <i class="ph <%= icon %>" aria-hidden="true"></i>
+          <span><strong><%= label %></strong><small><%= description %></small></span>
+        <% end %>
+      <% end %>
+    </div>
   </div>
 </nav>

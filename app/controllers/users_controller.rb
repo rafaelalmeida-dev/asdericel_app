@@ -26,13 +26,15 @@ class UsersController < ApplicationController
 
   # DELETE /users/:id
   def destroy
+    unless @user.destroy
+      return redirect_to users_path, alert: t("messages.delete_failed_due_to_dependencies"), status: :see_other
+    end
+
     if @user == current_user
-      @user.destroy
       sign_out(@user)
-      redirect_to new_user_session_path, notice: "Sua conta foi deletada com sucesso."
+      redirect_to new_user_session_path, notice: "Sua conta foi inativada.", status: :see_other
     else
-      @user.destroy
-      redirect_to users_path, notice: "Usuário deletado com sucesso."
+      redirect_to users_path, notice: "Usuário inativado.", status: :see_other
     end
   end
 

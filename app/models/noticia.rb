@@ -1,4 +1,6 @@
 class Noticia < ApplicationRecord
+  include Datafilter
+
   has_one_attached :imagem_upload
 
   validates :titulo, :conteudo, :categoria, :data_publicacao, presence: true

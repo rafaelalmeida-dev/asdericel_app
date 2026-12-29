@@ -99,11 +99,12 @@ $(document).ready(function () {
     DateTimePickers.init();
   });
 
-  $(document).on("click", "[data-confirm-delete]", function (event) {
+  $(document).on("click", "[data-confirm-delete], [data-confirm-action]", function (event) {
     event.preventDefault();
-    var link = $(this).attr("data-confirm-delete");
-    var csrfToken = $(this).attr("data-csrf-token");
-    var confirmMessage = $(this).attr("data-confirm-message") || "Esta ação não pode ser desfeita.";
+    const button = event.currentTarget;
+    const link = button.dataset.confirmDelete;
+    const confirmMessage = button.dataset.confirmAction || button.dataset.confirmMessage ||
+      "Arquivar este registro?";
 
     Swal.fire({
       title: 'Tem certeza?',
@@ -115,14 +116,26 @@ $(document).ready(function () {
       reverseButtons: true
     }).then((result) => {
       if (result.isConfirmed) {
-        var form = $('#' + $(this).closest('form').attr('id'));
+        if (!link) {
+          if (button.form) HTMLFormElement.prototype.submit.call(button.form);
+          return;
+        }
 
-        var methodInput = $('<input type="hidden" name="_method" value="delete">');
-        var csrfInput = $('<input type="hidden" name="authenticity_token" value="' + csrfToken + '">');
-
-        form.attr('action', link);
-        form.append(methodInput);
-        form.append(csrfInput);
+        // Os links antigos de exclusão podem aparecer fora de um formulário.
+        const form = document.createElement("form");
+        form.method = "post";
+        form.action = link;
+        for (const [name, value] of Object.entries({
+          _method: "delete",
+          authenticity_token: button.dataset.csrfToken
+        })) {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = name;
+          input.value = value;
+          form.append(input);
+        }
+        document.body.append(form);
         form.submit();
       }
     });

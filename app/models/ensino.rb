@@ -9,7 +9,8 @@
 class Ensino < ApplicationRecord
   include Datafilter
 
-    has_many :atletas
+  has_many :atletas, dependent: :restrict_with_error
+  has_many :dirigentes, dependent: :restrict_with_error
   # Permitir os atributos buscáveis pelo Ransack
   def self.ransackable_attributes(auth_object = nil)
     # array de strings

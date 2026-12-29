@@ -21,7 +21,9 @@ Rails.application.routes.draw do
   end
   resources :calcas
   resources :camisas
-  resources :associados
+  resources :associados do
+    patch :inativar, on: :member
+  end
   resources :pessoas
   resources :ensinos
   resources :categorias
