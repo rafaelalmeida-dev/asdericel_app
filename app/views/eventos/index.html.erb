@@ -24,7 +24,7 @@
               <th><%= sort_link(@q, :nome, t("activerecord.attributes.evento.nome")) %></th>
             
               <th><%= sort_link(@q, :edicacao, "Edição") %></th>
-              <th>Categoria</th>
+              <th>Modalidade</th>
             
               <th><%= sort_link(@q, :promotor, t("activerecord.attributes.evento.promotor")) %></th>
             
@@ -63,7 +63,7 @@
                 <td><%= evento.nome %></td>
               
                 <td><%= evento.edicacao %></td>
-                <td><%= evento.participacoes_eventos.filter_map { |p| p.categoria&.nome_exibicao }.uniq.join(", ") %></td>
+                <td><%= evento.modalidades_exibidas %></td>
               
                 <td><%= evento.promotor %></td>
               

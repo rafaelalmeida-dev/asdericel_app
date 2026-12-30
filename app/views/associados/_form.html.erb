@@ -3,7 +3,7 @@
   <%= content_tag(:span, t("common.actions.#{params[:action]}"),class: "breadcrumb-item active")%>
 <% end %>
 <!-- Form Customizado -->
-<%= simple_form_for(@associado) do |f| %>
+<%= simple_form_for(@associado, html: { multipart: true }) do |f| %>
   <!-- Área de notificações -->
   <%= render "shared/model_errors" %>
   <%= render "shared/notice" %>
@@ -16,6 +16,7 @@
     </div>
     <div class="card-body">
       <%= render "associado", f: f %>
+      <%= render "shared/anexos_cadastrais", cadastro: @associado, f: f %>
       <%= link_to t("common.back"), associados_path, class: "btn btn-outline-secondary" %>
       <%= btn_submit(f) %>
     </div>

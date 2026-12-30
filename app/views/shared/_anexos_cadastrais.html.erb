@@ -1,0 +1,30 @@
+<section class="border-top mt-4 pt-3 mb-4">
+  <h5 class="mb-3">Foto e documentos</h5>
+  <% if local_assigns[:f] %>
+    <p class="text-body-secondary">Selecione a foto e salve o cadastro. A foto aparecerá automaticamente na ficha.</p>
+  <% end %>
+  <div class="row g-3">
+    <% AnexosCadastrais::CAMPOS.each do |campo, regras| %>
+      <% disponivel = cadastro.public_send("#{campo}_attachment")&.persisted? %>
+      <% next if !local_assigns[:f] && !disponivel %>
+      <div class="col-12 col-md-6">
+        <% if local_assigns[:f] %>
+          <%= f.input campo, as: :file, label: regras[:label], required: false,
+            hint: "#{regras[:format]} de até #{regras[:size_mb]} MB",
+            input_html: { accept: regras[:types].join(",") } %>
+        <% end %>
+        <% if disponivel %>
+          <% caminho = polymorphic_path([:anexo, cadastro], campo: campo) %>
+          <% if campo == :foto %>
+            <%= image_tag caminho, alt: "Foto 3x4 cadastrada", class: "img-thumbnail", width: 75 %>
+          <% else %>
+            <%= link_to "Baixar #{regras[:label]}", caminho, class: "btn btn-sm btn-outline-primary" %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <% if !local_assigns[:f] && AnexosCadastrais::CAMPOS.keys.none? { |campo| cadastro.public_send(campo).attached? } %>
+    <p class="text-body-secondary mb-0">Nenhuma foto ou documento cadastrado.</p>
+  <% end %>
+</section>

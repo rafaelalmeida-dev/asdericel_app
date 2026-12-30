@@ -1,12 +1,87 @@
 $(document).ready(function () {
+  const tableDropdownPortals = new Map();
 
-  $('.keyup').keyup(function () {
-    $(this).val($(this).val().toUpperCase());
+  document.addEventListener("show.bs.dropdown", (event) => {
+    const toggle = event.target;
+    if (!(toggle instanceof HTMLElement) || !toggle.hasAttribute("data-table-dropdown-portal")) return;
+
+    const menu = toggle.nextElementSibling;
+    const parent = menu?.parentElement;
+    if (!(menu instanceof HTMLElement) || !menu.classList.contains("dropdown-menu") || !parent) return;
+
+    tableDropdownPortals.set(toggle, { menu, parent, nextSibling: menu.nextSibling });
+    document.body.append(menu);
   });
 
-  $('.downcase').keyup(function () {
-    $(this).val($(this).val().toLowerCase());
+  document.addEventListener("hidden.bs.dropdown", (event) => {
+    const toggle = event.target;
+    if (!(toggle instanceof HTMLElement)) return;
+
+    const location = tableDropdownPortals.get(toggle);
+    if (!location) return;
+
+    if (location.parent.isConnected) {
+      if (location.nextSibling?.parentNode === location.parent) {
+        location.parent.insertBefore(location.menu, location.nextSibling);
+      } else {
+        location.parent.append(location.menu);
+      }
+    } else {
+      location.menu.remove();
+    }
+
+    tableDropdownPortals.delete(toggle);
   });
+
+  document.addEventListener("turbo:before-cache", () => {
+    for (const toggle of tableDropdownPortals.keys()) {
+      window.bootstrap.Dropdown.getInstance(toggle)?.hide();
+    }
+  });
+
+  const uppercaseInputTypes = new Set(["email", "tel", "text", "url"]);
+  const uppercaseTextField = (field) => {
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+    if (field instanceof HTMLInputElement &&
+      (!uppercaseInputTypes.has(field.type) || field.name.toLowerCase().includes("password"))) return;
+
+    const currentValue = field.value;
+    const uppercaseValue = currentValue.toUpperCase();
+    if (currentValue === uppercaseValue) return;
+
+    const selectionStart = field.selectionStart;
+    const selectionEnd = field.selectionEnd;
+    field.value = uppercaseValue;
+    if (selectionStart !== null && selectionEnd !== null) {
+      field.setSelectionRange(
+        currentValue.slice(0, selectionStart).toUpperCase().length,
+        currentValue.slice(0, selectionEnd).toUpperCase().length
+      );
+    }
+  };
+  const uppercaseTextFields = (container) => {
+    container.querySelectorAll("input, textarea").forEach(uppercaseTextField);
+  };
+  const mascaraTelefoneInstituicao = (valor) =>
+    valor.replace(/\D/g, "").length > 10 ? "(00) 00000-0000" : "(00) 0000-00009";
+  const initializePhoneMasks = () => {
+    $(".telefone").mask("(00) 00000-0000");
+    $(".telefone_fixo").mask("(00)0000-0000");
+    $(".telefone-instituicao").mask(mascaraTelefoneInstituicao, {
+      onKeyPress: (valor, evento, campo, opcoes) => campo.mask(mascaraTelefoneInstituicao(valor), opcoes)
+    });
+  };
+  const initializeTextAndPhoneFields = () => {
+    uppercaseTextFields(document);
+    initializePhoneMasks();
+  };
+
+  document.addEventListener("input", ({ target }) => uppercaseTextField(target));
+  document.addEventListener("submit", ({ target }) => {
+    if (target instanceof HTMLFormElement) uppercaseTextFields(target);
+  });
+  document.addEventListener("turbo:load", initializeTextAndPhoneFields);
+  initializeTextAndPhoneFields();
 
   $('.letra_sistema').mask('Z', {
     translation: {
@@ -29,8 +104,6 @@ $(document).ready(function () {
   $('.cpf').mask('000.000.000-00');
   $('.cpf-numeros').mask('00000000000');
   $('.cnpj').mask("00.000.000/0000-00");
-  $('.telefone').mask("(00)00000-0000");
-  $('.telefone_fixo').mask("(00)0000-0000");
   $('.numeros').mask('###000', { reverse: true });
   $('.vida-util-anos').mask("000", { reverse: true });
   $('.percentual-residual').mask("00%", { reverse: true });
@@ -99,6 +172,11 @@ $(document).ready(function () {
     DateTimePickers.init();
   });
 
+  $(document).on("change", "[data-preencher-categoria]", function () {
+    const categoria = this.form.querySelector("[data-categoria-da-equipe]");
+    categoria.value = this.selectedOptions[0]?.dataset.categoriaId || "";
+  });
+
   $(document).on("click", "[data-confirm-delete], [data-confirm-action]", function (event) {
     event.preventDefault();
     const button = event.currentTarget;
@@ -106,7 +184,7 @@ $(document).ready(function () {
     const confirmMessage = button.dataset.confirmAction || button.dataset.confirmMessage ||
       "Arquivar este registro?";
 
-    Swal.fire({
+    window.Swal.fire({
       title: 'Tem certeza?',
       text: confirmMessage,
       icon: 'warning',

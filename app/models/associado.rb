@@ -12,6 +12,7 @@
 # Adicione aqui quaisquer métodos ou validações abaixo
 class Associado < ApplicationRecord
   include Datafilter
+  include AnexosCadastrais
 
   TIPOS_SOCIO = [
     "Sócio fundador",

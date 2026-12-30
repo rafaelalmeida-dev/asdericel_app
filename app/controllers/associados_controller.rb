@@ -1,5 +1,7 @@
 class AssociadosController < ApplicationController
-  before_action :set_associado, only: %i[show edit update destroy inativar]
+  include FichasCadastrais
+
+  before_action :set_associado, only: %i[show edit update destroy inativar ficha anexo]
 
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Associados", :associados_path
@@ -52,6 +54,14 @@ class AssociadosController < ApplicationController
   end
   alias_method :destroy, :inativar
 
+  def ficha
+    renderizar_ficha(@associado)
+  end
+
+  def anexo
+    enviar_anexo(@associado, params[:campo])
+  end
+
   private
 
   def set_associado
@@ -65,8 +75,9 @@ class AssociadosController < ApplicationController
 
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Associado.column_names.reject { |col| unpermitted.include?(col) }
-    dados.permit(permitted.map(&:to_sym),
-      pessoa_attributes: %i[id nome nomesocial pai mae cpf datanascimento sexo_id estado_civil_id
+    atributos = dados.permit(*permitted.map(&:to_sym), *AnexosCadastrais::CAMPOS.keys,
+      pessoa_attributes: %i[id nome nomesocial nomeconhecido pai mae cpf datanascimento sexo_id estado_civil_id
         cinrg orgaoemissor dataexpedicao passaporte])
+    manter_apenas_arquivos_enviados(atributos)
   end
 end

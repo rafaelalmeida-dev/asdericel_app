@@ -8,7 +8,13 @@
       input_html: { class: "form-select" } %>
   </div>
   <div class="col-md-6">
-    <%= f.association :modalidade, required: true, input_html: { class: "select2" } %>
+    <% if f.object.new_record? %>
+      <%= f.input :modalidade_ids, as: :check_boxes, label: "Modalidades",
+        collection: Modalidade.order(:nome), checked: Array(@modalidade_ids).map(&:to_i), required: false,
+        hint: "Selecione uma ou mais. Os demais dados serão usados em todos os vínculos." %>
+    <% else %>
+      <%= f.association :modalidade, required: true, input_html: { class: "select2" } %>
+    <% end %>
   </div>
   <div class="col-md-4">
     <%= f.association :categoria, label_method: :nome_exibicao, required: true, input_html: { class: "select2" } %>

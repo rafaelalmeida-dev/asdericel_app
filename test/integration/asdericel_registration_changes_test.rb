@@ -1,5 +1,6 @@
 require "test_helper"
 require "csv"
+require "tempfile"
 require "zip"
 
 class AsdericelRegistrationChangesTest < ActionDispatch::IntegrationTest
@@ -61,18 +62,23 @@ class AsdericelRegistrationChangesTest < ActionDispatch::IntegrationTest
     assert_equal :externo, @externo.role.access_type
   end
 
-  test "associated registration persists civil status and hides the known name" do
+  test "associated and athlete registrations accept an optional sports nickname" do
     sign_in @admin
     @pessoa.update!(nomeconhecido: "Valor legado")
     outro_estado = EstadoCivil.create!(nome: "Casada")
     patch associado_path(@socia), params: {
-      associado: { pessoa_attributes: { id: @pessoa.id, estado_civil_id: outro_estado.id, nomeconhecido: "Ignorar" } }
+      associado: { pessoa_attributes: { id: @pessoa.id, estado_civil_id: outro_estado.id, nomeconhecido: "Mari" } }
     }
     assert_redirected_to associados_path
     assert_equal outro_estado, @pessoa.reload.estado_civil
-    assert_equal "Valor legado", @pessoa.nomeconhecido
+    assert_equal "Mari", @pessoa.nomeconhecido
     get edit_associado_path(@socia)
-    assert_select 'input[name="associado[pessoa_attributes][nomeconhecido]"]', count: 0
+    assert_select 'label', text: "Apelido/Nome Esportivo"
+    assert_select 'input[name="associado[pessoa_attributes][nomeconhecido]"][required]', count: 0
+
+    patch atleta_path(@atleta), params: { atleta: { pessoa_attributes: { id: @pessoa.id, nomeconhecido: "" } } }
+    assert_redirected_to atletas_path
+    assert @pessoa.reload.nomeconhecido.blank?
   end
 
   test "submitting an empty associated registration renders validation errors without creating records" do
@@ -215,6 +221,70 @@ class AsdericelRegistrationChangesTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_match(/attachment.*ficha-atleta-/, response.headers["Content-Disposition"])
     assert response.body.start_with?("%PDF-")
+  end
+
+  test "a sports leader can print a form with photo and terms and authorized staff can access documents" do
+    sign_in @admin
+    @vinculo.update!(funcao: Funcao.create!(nome: "Técnico"))
+    @pessoa.update!(datanascimento: Date.new(1990, 9, 15))
+    img = Rails.root.join("app/assets/images/simbolo.png")
+    Tempfile.create(["arquivo-teste", ".pdf"]) do |pdf|
+      pdf.binmode
+      pdf.write(Prawn::Document.new { |doc| doc.text("Documento de teste") }.render)
+      pdf.flush
+      params = {
+        foto: Rack::Test::UploadedFile.new(img.to_s, "image/png", true),
+        atestado_medico: Rack::Test::UploadedFile.new(pdf.path, "application/pdf", true),
+        documento_identificacao: Rack::Test::UploadedFile.new(pdf.path, "application/pdf", true),
+        ficha_assinada: Rack::Test::UploadedFile.new(pdf.path, "application/pdf", true),
+        informacoes_saude: "Informações de saúde do teste.",
+        pessoa_attributes: { id: @pessoa.id, nomeconhecido: "Mari" }
+      }
+      patch associado_path(@socia), params: { associado: params }
+    end
+    assert_redirected_to associados_path
+    assert AnexosCadastrais::CAMPOS.keys.all? { |campo| @socia.reload.public_send(campo).attached? }
+
+    get ficha_associado_path(@socia)
+    assert_response :success
+    assert_select "h1", text: /dirigente esportivo/
+    assert_select "h2", text: "Termo de ciência e autorizações"
+    assert_select "img[src=?]", anexo_associado_path(@socia, campo: :foto)
+    assert_select ".valor", text: "15/09/1990"
+    assert_select ".valor", text: "Mari"
+    assert_select ".valor", text: "Informações de saúde do teste."
+
+    get ficha_associado_path(@socia, format: :pdf)
+    assert_response :success
+    assert_match(%r{/I2 \d+ 0 R}, response.body.b)
+
+    get anexo_associado_path(@socia, campo: :atestado_medico)
+    assert_response :success
+    assert_equal "application/pdf", response.media_type
+    assert_match(/attachment/, response.headers["Content-Disposition"])
+    assert_match(/no-store/, response.headers["Cache-Control"])
+    get anexo_associado_path(@socia, campo: :pessoa)
+    assert_response :not_found
+
+    sign_out @admin
+    get anexo_associado_path(@socia, campo: :foto)
+    assert_redirected_to new_user_session_path
+    sign_in @coodtec
+    get anexo_associado_path(@socia, campo: :atestado_medico)
+    assert_response :forbidden
+  end
+
+  test "creates links for multiple modalities in the same submission" do
+    sign_in @admin
+    outra_modalidade = Modalidade.create!(nome: "Vôlei")
+    get new_vinculo_path
+    assert_select 'input[type=checkbox][name="vinculo[modalidade_ids][]"]'
+    assert_difference("Vinculo.count", 2) do
+      post vinculos_path, params: { vinculo: { pessoa_id: @outra_pessoa.id, categoria_id: @categoria.id,
+        funcao_id: @funcao.id, modalidade_ids: ["", @modalidade.id, outra_modalidade.id, @modalidade.id] } }
+      assert_redirected_to vinculos_path
+    end
+    assert_equal [@modalidade.id, outra_modalidade.id].sort, @outra_pessoa.vinculos.pluck(:modalidade_id).sort
   end
 
   private

@@ -2,7 +2,8 @@ class CategoriasController < ApplicationController
   before_action :set_categoria, only: %i[show edit update destroy]
 
   def index
-    @categorias = Categoria.all
+    @q = Categoria.ransack(params[:q])
+    @pagy, @categorias = pagy(@q.result)
   end
 
   def show

@@ -30,13 +30,15 @@
             <tr>
               <%= render "shared/row_actions" do %>
                 <%= link_to t("common.actions.show"), associado_path(associado), class: "dropdown-item" %>
+                <%= link_to "Gerar ficha e termos", ficha_associado_path(associado),
+                  class: "dropdown-item", target: "_blank", rel: "noopener" %>
                 <%= link_to t("common.actions.edit"), edit_associado_path(associado), class: "dropdown-item" %>
                 <% if associado.ativo? %>
                   <%= button_to "Inativar", inativar_associado_path(associado), method: :patch,
                     class: "dropdown-item text-danger", data: { confirm_action: "Inativar este associado?" } %>
                 <% end %>
               <% end %>
-              <td><%= associado.pessoa&.nome %></td>
+              <td class="text-uppercase"><%= associado.pessoa&.nome %></td>
               <td><%= associado.pessoa&.cpf %></td>
               <td><%= associado.pessoa&.datanascimento %></td>
               <td><%= associado.tipo_socio %></td>

@@ -8,6 +8,7 @@ class AssociadosControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get associados_url
     assert_response :success
+    assert_select "button[data-table-dropdown-portal]"
   end
 
   test "should get new" do

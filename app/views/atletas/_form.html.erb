@@ -16,11 +16,7 @@
     </div>
     <div class="card-body">
       <%= render "atleta", f: f %>
-      <%= f.input :ficha_assinada, as: :file, label: "Ficha assinada",
-        hint: "PDF ou imagem de até 15 MB", input_html: { accept: "application/pdf,image/jpeg,image/png,image/webp" } %>
-      <% if @atleta.persisted? && @atleta.ficha_assinada_attachment&.persisted? %>
-        <p><%= link_to "Baixar ficha assinada", ficha_assinada_atleta_path(@atleta) %></p>
-      <% end %>
+      <%= render "shared/anexos_cadastrais", cadastro: @atleta, f: f %>
       <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
       <%= btn_submit(f) %>
     </div>

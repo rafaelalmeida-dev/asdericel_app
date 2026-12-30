@@ -13,13 +13,11 @@
     </div>
     <div class="card-body">
       <%= render "atleta", f: f, disabled: true %>
-      <%= link_to "Gerar ficha", ficha_atleta_path(@atleta),
+      <%= render "shared/anexos_cadastrais", cadastro: @atleta %>
+      <%= link_to "Gerar ficha e termos", ficha_atleta_path(@atleta),
         class: "btn btn-primary", target: "_blank", rel: "noopener" %>
       <%= link_to "Baixar ficha em PDF", ficha_atleta_path(@atleta, format: :pdf),
         class: "btn btn-outline-primary" %>
-      <% if @atleta.ficha_assinada.attached? %>
-        <%= link_to "Baixar ficha assinada", ficha_assinada_atleta_path(@atleta), class: "btn btn-outline-primary" %>
-      <% end %>
       <%= link_to t("common.back"), atletas_path, class: "btn btn-outline-secondary" %>
     </div>
   </div>

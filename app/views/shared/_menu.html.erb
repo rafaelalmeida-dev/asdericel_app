@@ -1,4 +1,4 @@
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme menu-asdericel">
   <div class="app-brand demo">
     <%= link_to dashboard_path, class: "app-brand-link" do %>
       <%= image_tag "Logo2024.png", alt: "Logo Asdericel", class: "app-brand-logo", style: "width: 30px;" %>
@@ -49,15 +49,15 @@
       <% end %>
     </li>
     <li class="menu-item">
-      <%= link_to relatorios_path, class: "menu-link" do %>
-        <i class="menu-icon tf-icons bx bx-file"></i>
-        <div class="menu-title">Relatórios</div>
-      <% end %>
-    </li>
-    <li class="menu-item">
       <%= link_to eventos_path, class: "menu-link" do %>
         <i class="menu-icon tf-icons bx bx-calendar"></i>
         <div class="menu-title">Gerenciamento de Eventos</div>
+      <% end %>
+    </li>
+    <li class="menu-item">
+      <%= link_to relatorios_path, class: "menu-link" do %>
+        <i class="menu-icon tf-icons bx bx-file"></i>
+        <div class="menu-title">Relatórios</div>
       <% end %>
     </li>
     <% end %>

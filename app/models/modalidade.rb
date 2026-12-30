@@ -11,6 +11,7 @@ class Modalidade < ApplicationRecord
   include Datafilter
   has_many :equipes, dependent: :restrict_with_error
   has_many :vinculos, dependent: :restrict_with_error
+  has_many :eventos, dependent: :restrict_with_error
 
   has_and_belongs_to_many :categorias
 

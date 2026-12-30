@@ -12,7 +12,7 @@
       <thead>
         <tr>
           <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
-          <th>Evento e edição</th><th>Equipe</th><th>Categoria</th><th>Classificação</th>
+          <th>Evento e edição</th><th>Equipe</th><th>Modalidade</th><th>Categoria</th><th>Classificação</th>
         </tr>
       </thead>
       <tbody>
@@ -24,12 +24,13 @@
             <% end %>
             <td><%= participacao.evento.rotulo %></td>
             <td><%= participacao.equipe.rotulo %></td>
+            <td><%= participacao.equipe.modalidade %></td>
             <td><%= participacao.categoria&.nome_exibicao %></td>
             <td><%= participacao.classificacao %></td>
           </tr>
         <% end %>
         <% if @participacoes.empty? %>
-          <tr><td colspan="5">Nenhuma participação registrada.</td></tr>
+          <tr><td colspan="6">Nenhuma participação registrada.</td></tr>
         <% end %>
       </tbody>
     </table>

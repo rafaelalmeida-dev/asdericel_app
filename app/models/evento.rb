@@ -15,6 +15,7 @@ class Evento < ApplicationRecord
   include Datafilter
 
   belongs_to :evento_serie, inverse_of: :eventos
+  belongs_to :modalidade, optional: true
   has_many :atleta_eventos, dependent: :destroy
   has_many :atletas, through: :atleta_eventos
   has_many :participacoes_eventos, class_name: "ParticipacaoEvento", dependent: :restrict_with_error
@@ -31,6 +32,12 @@ class Evento < ApplicationRecord
 
   def rotulo
     [codigo, nome, edicacao.presence].compact.join(" · ")
+  end
+
+  def modalidades_exibidas
+    return modalidade.nome if modalidade
+
+    participacoes_eventos.filter_map { |participacao| participacao.equipe.modalidade&.nome }.uniq.join(", ")
   end
 
   # Permitir os atributos buscáveis pelo Ransack

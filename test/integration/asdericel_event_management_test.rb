@@ -1,4 +1,5 @@
 require "test_helper"
+require "tempfile"
 require "csv"
 
 class AsdericelEventManagementTest < ActionDispatch::IntegrationTest
@@ -85,15 +86,26 @@ class AsdericelEventManagementTest < ActionDispatch::IntegrationTest
   end
 
   test "an authorized user can upload and download an athlete's signed form" do
-    imagem = Rails.root.join("app/assets/images/Logo2024.png")
-    arquivo = Rack::Test::UploadedFile.new(imagem.to_s, "image/png")
-    patch atleta_path(@atleta), params: { atleta: { ficha_assinada: arquivo } }
+    ficha = Prawn::Document.new { |pdf| pdf.text("Ficha de teste") }.render
+    Tempfile.create(["ficha-teste", ".pdf"]) do |pdf|
+      pdf.binmode
+      pdf.write(ficha)
+      pdf.flush
+      arquivo = Rack::Test::UploadedFile.new(pdf.path, "application/pdf", true)
+      patch atleta_path(@atleta), params: { atleta: { ficha_assinada: arquivo } }
+    end
     assert_redirected_to atletas_path
     assert @atleta.reload.ficha_assinada.attached?
 
     get ficha_assinada_atleta_path(@atleta)
-    assert_response :redirect
-    assert_match(%r{/rails/active_storage/disk/}, response.location)
+    assert_response :success
+    assert_equal ficha, response.body.b
+
+    imagem = Rails.root.join("app/assets/images/Logo2024.png")
+    arquivo = Rack::Test::UploadedFile.new(imagem.to_s, "image/png")
+    patch atleta_path(@atleta), params: { atleta: { ficha_assinada: arquivo } }
+    assert_response :unprocessable_entity
+    assert_equal ficha, @atleta.reload.ficha_assinada.download
     sign_out @admin
     get ficha_assinada_atleta_path(@atleta)
     assert_redirected_to new_user_session_path

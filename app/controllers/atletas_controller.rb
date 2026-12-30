@@ -1,7 +1,7 @@
 class AtletasController < ApplicationController
-  include ActiveStorage::SetCurrent
+  include FichasCadastrais
 
-  before_action :set_atleta, only: %i[show edit update destroy ficha ficha_assinada]
+  before_action :set_atleta, only: %i[show edit update destroy ficha ficha_assinada anexo]
 
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Atletas", :atletas_path
@@ -55,24 +55,15 @@ class AtletasController < ApplicationController
   end
 
   def ficha
-    expires_now
-    @vinculos = Vinculo.includes(:modalidade, :categoria, :funcao)
-      .where(pessoa_id: @atleta.pessoa_id)
-    @ficha = FichaAtleta.new(@atleta, @vinculos)
-    respond_to do |format|
-      format.html { render :ficha, layout: false }
-      format.pdf do
-        send_data @ficha.pdf, filename: "ficha-atleta-#{@atleta.id}.pdf",
-          type: "application/pdf", disposition: "attachment"
-      end
-    end
+    renderizar_ficha(@atleta)
   end
 
   def ficha_assinada
-    return head :not_found unless @atleta.ficha_assinada.attached?
+    enviar_anexo(@atleta, "ficha_assinada")
+  end
 
-    expires_now
-    redirect_to @atleta.ficha_assinada.blob.url(expires_in: 5.minutes, disposition: :attachment), allow_other_host: true
+  def anexo
+    enviar_anexo(@atleta, params[:campo])
   end
 
   private
@@ -86,9 +77,10 @@ class AtletasController < ApplicationController
   def atleta_params
     unpermitted = %w[id deleted_at created_by updated_by]
     permitted = Atleta.column_names.reject { |col| unpermitted.include?(col) }
-    params.require(:atleta).permit(*permitted.map(&:to_sym), :ficha_assinada,
-      pessoa_attributes: %i[id nome nomesocial sexo_id estado_civil_id mae pai datanascimento cpf cinrg
+    atributos = params.require(:atleta).permit(*permitted.map(&:to_sym), *AnexosCadastrais::CAMPOS.keys,
+      pessoa_attributes: %i[id nome nomesocial nomeconhecido sexo_id estado_civil_id mae pai datanascimento cpf cinrg
         orgaoemissor dataexpedicao passaporte],
       atleta_federacoes_attributes: %i[id federacao_id numero _destroy])
+    manter_apenas_arquivos_enviados(atributos)
   end
 end

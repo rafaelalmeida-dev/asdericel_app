@@ -17,12 +17,17 @@ Rails.application.routes.draw do
     member do
       get :ficha
       get :ficha_assinada
+      get "anexos/:campo", action: :anexo, as: :anexo
     end
   end
   resources :calcas
   resources :camisas
   resources :associados do
-    patch :inativar, on: :member
+    member do
+      patch :inativar
+      get :ficha
+      get "anexos/:campo", action: :anexo, as: :anexo
+    end
   end
   resources :pessoas
   resources :ensinos
