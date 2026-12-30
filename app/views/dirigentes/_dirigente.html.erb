@@ -49,7 +49,8 @@
       <%= f.input :profissao, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "profissao",disabled: local_assigns[:disabled] } %>
     </div>
     <div class="col-3">
-      <%= f.input :celular, wrapper: :vertical_form ,input_html: { class: "keyup telefone", placeholder: "celular",disabled: local_assigns[:disabled] } %>
+      <%= f.input :celular, as: :tel, wrapper: :vertical_form,
+        input_html: { class: "keyup telefone", placeholder: "celular", disabled: local_assigns[:disabled] } %>
     </div>
     <div class="col-3">
       <%= f.input :instagram, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "instagram",disabled: local_assigns[:disabled] } %>

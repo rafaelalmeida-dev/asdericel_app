@@ -48,7 +48,7 @@
       include_blank: "Selecione", required: false %>
   </div>
   <div class="col-md-4">
-    <%= f.input :whatsapp, input_html: { class: "telefone", placeholder: "(00) 00000-0000" } %>
+    <%= f.input :whatsapp, as: :tel, input_html: { class: "telefone", placeholder: "(00) 00000-0000" } %>
   </div>
   <div class="col-md-4">
     <%= f.input :data_cadastro, as: :string, input_html: { type: "date", class: "form-control" } %>
@@ -57,7 +57,8 @@
     <%= f.input :ativo, as: :boolean, label: "Cadastro ativo" %>
   </div>
   <div class="col-3">
-    <%= f.input :celular, wrapper: :vertical_form ,input_html: { class: "keyup telefone", placeholder: "celular",disabled: local_assigns[:disabled] } %>
+    <%= f.input :celular, as: :tel, wrapper: :vertical_form,
+      input_html: { class: "keyup telefone", placeholder: "celular", disabled: local_assigns[:disabled] } %>
   </div>
   <div class="col-3">
     <%= f.input :email, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "email",disabled: local_assigns[:disabled] } %>

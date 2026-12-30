@@ -20,7 +20,8 @@
   
     <div class="col-6">
       
-        <%= f.input :telefone, wrapper: :vertical_form ,input_html: { class: "keyup", placeholder: "telefone",disabled: local_assigns[:disabled] } %>
+        <%= f.input :telefone, as: :tel, wrapper: :vertical_form,
+          input_html: { class: "keyup telefone-instituicao", placeholder: "telefone", disabled: local_assigns[:disabled] } %>
       
     </div>
   

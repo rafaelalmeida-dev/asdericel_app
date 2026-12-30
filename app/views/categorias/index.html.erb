@@ -1,32 +1,49 @@
-<h1><%= t('activerecord.models.categoria.other') %></h1>
-
+<%= render "shared/context_nav", title: t("activerecord.models.categoria.other"), new_path: new_categoria_path do %>
+  <span class="breadcrumb-item active"><%= t("activerecord.models.categoria.other") %></span>
+<% end %>
 <%= render "shared/notice" %>
-<%= link_to t('common.actions.new'), new_categoria_path, class: 'btn btn-primary mb-3' %>
-
-<div class="table-responsive">
-<table class="table table-sm table-bordered table-striped">
-  <thead>
-    <tr>
-      <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
-      <th><%= Categoria.human_attribute_name(:nome) %></th>
-      <th><%= Categoria.human_attribute_name(:idade_minima) %></th>
-      <th><%= Categoria.human_attribute_name(:idade_maxima) %></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @categorias.each do |categoria| %>
-      <tr>
-        <%= render "shared/row_actions" do %>
-          <%= link_to t("common.actions.show"), categoria_path(categoria), class: "dropdown-item" %>
-          <%= link_to t("common.actions.edit"), edit_categoria_path(categoria), class: "dropdown-item" %>
-          <%= button_to "Arquivar", categoria_path(categoria), method: :delete, class: "dropdown-item text-danger",
-            data: { confirm_action: "Arquivar esta categoria?" } %>
+<div class="card">
+  <div class="card-header d-flex">
+    <%= search_form_for @q, html: { class: "d-flex gap-2", autocomplete: "off" } do |f| %>
+      <%= f.search_field :nome_cont, class: "form-control",
+        placeholder: Categoria.human_attribute_name(:nome) %>
+      <% if params[:q].present? %>
+        <%= link_to categorias_path, class: "btn btn-outline-secondary d-flex align-items-center justify-content-center" do %>
+          <i class="ph ph-x"></i>
         <% end %>
-        <td><%= categoria.nome_exibicao %></td>
-        <td><%= categoria.idade_minima %></td>
-        <td><%= categoria.idade_maxima %></td>
-      </tr>
+      <% end %>
     <% end %>
-  </tbody>
-</table>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered table-striped">
+        <thead>
+          <tr>
+            <th class="text-center col-1"><%= t("common.table_th_actions") %></th>
+            <th><%= sort_link(@q, :nome, Categoria.human_attribute_name(:nome)) %></th>
+            <th><%= Categoria.human_attribute_name(:idade_minima) %></th>
+            <th><%= Categoria.human_attribute_name(:idade_maxima) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @categorias.each do |categoria| %>
+            <tr>
+              <%= render "shared/row_actions" do %>
+                <%= link_to t("common.actions.show"), categoria_path(categoria), class: "dropdown-item" %>
+                <%= link_to t("common.actions.edit"), edit_categoria_path(categoria), class: "dropdown-item" %>
+                <%= button_to t("common.actions.delete"), categoria_path(categoria), method: :delete,
+                  class: "dropdown-item text-danger", data: { confirm_action: "Excluir esta categoria?" } %>
+              <% end %>
+              <td><%= categoria.nome_exibicao %></td>
+              <td><%= categoria.idade_minima %></td>
+              <td><%= categoria.idade_maxima %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-footer">
+    <%= pagy_navigation(@pagy) %>
+  </div>
 </div>
