@@ -13,8 +13,8 @@ import "./vendor/menu.js";
 import "./vendor/apex-charts/apexcharts.js";
 import "./vendor/highlight/highlight.js";
 import "./vendor/popper/popper.js";
-import "./vendor/sweetalert2/sweetalert2.js";
-window.Swal = window.Sweetalert2;
+import Swal from "./vendor/sweetalert2/sweetalert2.js";
+window.Swal = Swal;
 
 // Scripts customizados (seu código que usa tudo acima)
 import "./custom/config.js";
