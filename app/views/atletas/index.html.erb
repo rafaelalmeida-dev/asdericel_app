@@ -23,6 +23,7 @@
               <th><%= sort_link(@q, :id, "Código") %></th>
               <th><%= sort_link(@q, :pessoa_nome, "Nome") %></th>
               <th><%= sort_link(@q, :pessoa_cpf, "CPF") %></th>
+              <th><%= sort_link(@q, :pessoa_datanascimento, "Data de nascimento") %></th>
               <th><%= sort_link(@q, :celular, "Contato") %></th>
             
           </tr>
@@ -51,8 +52,9 @@
               </td>
               
                 <td><%= atleta.codigo %></td>
-                <td><%= atleta.pessoa&.nome %></td>
+                <td class="text-uppercase"><%= atleta.pessoa&.nome %></td>
                 <td><%= atleta.pessoa&.cpf %></td>
+                <td><%= l(atleta.pessoa.datanascimento) if atleta.pessoa&.datanascimento %></td>
                 <td><%= atleta.celular.presence || atleta.whatsapp %></td>
               
             </tr>

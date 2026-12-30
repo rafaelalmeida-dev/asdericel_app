@@ -15,6 +15,11 @@
       <fieldset disabled>
         <%= render "associado", f: f, disabled: true %>
       </fieldset>
+      <%= render "shared/anexos_cadastrais", cadastro: @associado %>
+      <%= link_to "Gerar ficha e termos", ficha_associado_path(@associado),
+        class: "btn btn-primary", target: "_blank", rel: "noopener" %>
+      <%= link_to "Baixar ficha em PDF", ficha_associado_path(@associado, format: :pdf),
+        class: "btn btn-outline-primary" %>
       <%= link_to t("common.back"), associados_path, class: "btn btn-outline-secondary" %>
     </div>
   </div>

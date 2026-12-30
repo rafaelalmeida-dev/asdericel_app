@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_29_000500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -57,6 +57,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
     t.string "whatsapp"
     t.date "data_cadastro"
     t.boolean "ativo", default: true, null: false
+    t.text "informacoes_saude"
     t.index ["data_cadastro"], name: "index_associados_on_data_cadastro"
     t.index ["pessoa_id"], name: "index_associados_on_pessoa_id"
     t.index ["tipo_socio"], name: "index_associados_on_tipo_socio"
@@ -115,6 +116,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
     t.integer "escola_id"
     t.string "whatsapp"
     t.string "celular"
+    t.text "informacoes_saude"
     t.index ["calca_id"], name: "index_atletas_on_calca_id"
     t.index ["camisa_id"], name: "index_atletas_on_camisa_id"
     t.index ["ensino_id"], name: "index_atletas_on_ensino_id"
@@ -274,8 +276,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "evento_serie_id", null: false
+    t.bigint "modalidade_id"
     t.index "evento_serie_id, lower((edicacao)::text)", name: "index_eventos_serie_edicao", unique: true, where: "((edicacao IS NOT NULL) AND ((edicacao)::text <> ''::text))"
     t.index ["evento_serie_id"], name: "index_eventos_on_evento_serie_id"
+    t.index ["modalidade_id"], name: "index_eventos_on_modalidade_id"
   end
 
   create_table "federacoes", force: :cascade do |t|
@@ -475,6 +479,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_28_220500) do
   add_foreign_key "equipes", "categorias"
   add_foreign_key "equipes", "modalidades"
   add_foreign_key "eventos", "evento_series", column: "evento_serie_id"
+  add_foreign_key "eventos", "modalidades"
   add_foreign_key "participacoes_eventos", "categorias"
   add_foreign_key "participacoes_eventos", "equipes"
   add_foreign_key "participacoes_eventos", "eventos"

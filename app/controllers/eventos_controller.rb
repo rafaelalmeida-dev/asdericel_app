@@ -6,7 +6,7 @@ class EventosController < ApplicationController
 
   def index
     @q = Evento.ransack(params[:q])
-    @pagy, @eventos = pagy(@q.result.includes(:evento_serie, participacoes_eventos: :categoria).order(id: :desc))
+    @pagy, @eventos = pagy(@q.result.includes(:evento_serie, :modalidade, participacoes_eventos: { equipe: :modalidade }).order(id: :desc))
   end
 
   def show
@@ -59,7 +59,7 @@ class EventosController < ApplicationController
   end
 
   def evento_params
-    campos = %i[nome edicacao promotor local datainicio datafim]
+    campos = %i[nome edicacao promotor local datainicio datafim modalidade_id]
     campos << :evento_serie_id if action_name == "create"
     params.require(:evento).permit(*campos)
   end

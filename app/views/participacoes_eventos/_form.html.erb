@@ -6,12 +6,16 @@
       <% end %>
       <%= f.association :evento, collection: Evento.includes(:evento_serie).order(:nome, :datainicio),
         label: "Evento e edição", label_method: :rotulo %>
-      <%= f.association :equipe, collection: Equipe.order(:nome), label_method: :rotulo %>
-      <%= f.association :categoria, collection: Categoria.order(:nome), label_method: :nome_exibicao %>
+      <%= f.input :equipe_id, label: "Equipe", required: true,
+        collection: Equipe.order(:nome).map { |equipe| [equipe.rotulo, equipe.id, { data: { categoria_id: equipe.categoria_id } }] },
+        input_html: { data: { preencher_categoria: true } } %>
+      <%= f.association :categoria, collection: Categoria.order(:nome), label_method: :nome_exibicao,
+        input_html: { data: { categoria_da_equipe: true } } %>
       <%= f.input :classificacao, label: "Classificação" %>
       <%= f.input :observacoes, label: "Observações", input_html: { rows: 5 } %>
-      <%= f.input :anexos, as: :file, label: "Adicionar fotos ou vídeos",
-        input_html: { multiple: true, accept: "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" } %>
+      <%= f.input :anexos, as: :file, label: "Adicionar boletins em PDF, fotos e vídeos",
+        hint: "É possível selecionar vários arquivos. Limite de 50 MB por arquivo.",
+        input_html: { multiple: true, accept: ParticipacaoEvento::ARQUIVOS_PERMITIDOS.join(",") } %>
       <% if @participacao.persisted? %>
         <%= f.input :atualizar_elenco, as: :boolean, label: "Atualizar o elenco com a composição atual da equipe" %>
       <% end %>

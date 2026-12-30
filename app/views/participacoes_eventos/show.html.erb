@@ -5,6 +5,7 @@
     <h5><%= evento.rotulo %></h5>
     <dl class="row">
       <dt class="col-sm-3">Equipe</dt><dd class="col-sm-9"><%= @participacao.equipe.rotulo %></dd>
+      <dt class="col-sm-3">Modalidade</dt><dd class="col-sm-9"><%= @participacao.equipe.modalidade %></dd>
       <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9"><%= @participacao.categoria&.nome_exibicao %></dd>
       <dt class="col-sm-3">Promotor</dt><dd class="col-sm-9"><%= evento.promotor %></dd>
       <dt class="col-sm-3">Local</dt><dd class="col-sm-9"><%= evento.local %></dd>
@@ -27,7 +28,7 @@
       <%= simple_format(@participacao.observacoes) %>
     <% end %>
     <% if @participacao.anexos.attached? %>
-      <h6>Fotos e vídeos</h6>
+      <h6>Boletins, fotos e vídeos</h6>
       <ul>
         <% @participacao.anexos.each do |anexo| %>
           <li><%= link_to anexo.filename.to_s, anexo_participacao_evento_path(@participacao, anexo_id: anexo.id) %></li>

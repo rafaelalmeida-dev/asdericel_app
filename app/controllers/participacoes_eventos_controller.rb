@@ -5,7 +5,7 @@ class ParticipacoesEventosController < ApplicationController
   before_action :expires_now
 
   def index
-    @pagy, @participacoes = pagy(ParticipacaoEvento.includes(:equipe, :categoria, evento: :evento_serie).order(id: :desc))
+    @pagy, @participacoes = pagy(ParticipacaoEvento.includes(:categoria, equipe: :modalidade, evento: :evento_serie).order(id: :desc))
   end
 
   def show
@@ -13,6 +13,7 @@ class ParticipacoesEventosController < ApplicationController
 
   def new
     @participacao = ParticipacaoEvento.new(evento_id: params[:evento_id], equipe_id: params[:equipe_id])
+    @participacao.categoria = @participacao.equipe&.categoria
   end
 
   def edit

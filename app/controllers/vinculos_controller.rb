@@ -22,13 +22,21 @@ class VinculosController < ApplicationController
   end
 
   def create
-    @vinculo = Vinculo.new(vinculo_params)
+    atributos = vinculo_params
+    @modalidade_ids = Array(atributos.delete(:modalidade_ids)).compact_blank.uniq
+    @vinculo = Vinculo.new(atributos)
+    @vinculo.modalidade_id = @modalidade_ids.first if @modalidade_ids.any?
 
-    if @vinculo.save
-      redirect_to vinculos_path, notice: "Vínculo criado com sucesso."
-    else
-      render :new, status: :unprocessable_entity
+    Vinculo.transaction do
+      @vinculo.save!
+      @modalidade_ids.drop(1).each do |modalidade_id|
+        Vinculo.create!(atributos.merge(modalidade_id: modalidade_id))
+      end
     end
+    redirect_to vinculos_path, notice: @modalidade_ids.many? ? "Vínculos criados com sucesso." : "Vínculo criado com sucesso."
+  rescue ActiveRecord::RecordInvalid => e
+    @vinculo.errors.merge!(e.record.errors) unless e.record.equal?(@vinculo)
+    render :new, status: :unprocessable_entity
   end
 
   def update
@@ -54,8 +62,8 @@ class VinculosController < ApplicationController
   end
 
   def vinculo_params
-    params.require(:vinculo).permit(
-      :pessoa_id, :modalidade_id, :categoria_id, :funcao_id, :data_inicio, :data_fim, :ativo
-    )
+    campos = %i[pessoa_id modalidade_id categoria_id funcao_id data_inicio data_fim ativo]
+    campos << { modalidade_ids: [] } if action_name == "create"
+    params.require(:vinculo).permit(*campos)
   end
 end

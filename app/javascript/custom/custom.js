@@ -29,8 +29,13 @@ $(document).ready(function () {
   $('.cpf').mask('000.000.000-00');
   $('.cpf-numeros').mask('00000000000');
   $('.cnpj').mask("00.000.000/0000-00");
-  $('.telefone').mask("(00)00000-0000");
+  $('.telefone').mask("(00) 00000-0000");
   $('.telefone_fixo').mask("(00)0000-0000");
+  const mascaraTelefoneInstituicao = (valor) =>
+    valor.replace(/\D/g, "").length > 10 ? "(00) 00000-0000" : "(00) 0000-00009";
+  $(".telefone-instituicao").mask(mascaraTelefoneInstituicao, {
+    onKeyPress: (valor, evento, campo, opcoes) => campo.mask(mascaraTelefoneInstituicao(valor), opcoes)
+  });
   $('.numeros').mask('###000', { reverse: true });
   $('.vida-util-anos').mask("000", { reverse: true });
   $('.percentual-residual').mask("00%", { reverse: true });
@@ -99,6 +104,11 @@ $(document).ready(function () {
     DateTimePickers.init();
   });
 
+  $(document).on("change", "[data-preencher-categoria]", function () {
+    const categoria = this.form.querySelector("[data-categoria-da-equipe]");
+    categoria.value = this.selectedOptions[0]?.dataset.categoriaId || "";
+  });
+
   $(document).on("click", "[data-confirm-delete], [data-confirm-action]", function (event) {
     event.preventDefault();
     const button = event.currentTarget;
@@ -106,7 +116,7 @@ $(document).ready(function () {
     const confirmMessage = button.dataset.confirmAction || button.dataset.confirmMessage ||
       "Arquivar este registro?";
 
-    Swal.fire({
+    window.Swal.fire({
       title: 'Tem certeza?',
       text: confirmMessage,
       icon: 'warning',

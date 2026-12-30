@@ -1,3 +1,7 @@
+#layout-menu.menu-asdericel {
+  background-color: #eef5fc !important;
+}
+
 .event-management-nav__links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

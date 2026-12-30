@@ -28,6 +28,8 @@ class Vinculo < ApplicationRecord
   belongs_to :funcao
   belongs_to :federacao, optional: true
 
+  attr_accessor :modalidade_ids
+
   validates :pessoa_id, :modalidade_id, :categoria_id, :funcao_id, presence: true
   validate :data_fim_nao_anterior_a_data_inicio
   validate :pessoa_cadastrada, if: :will_save_change_to_pessoa_id?

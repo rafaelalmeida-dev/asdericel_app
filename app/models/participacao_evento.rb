@@ -8,6 +8,9 @@ class ParticipacaoEvento < ApplicationRecord
   belongs_to :categoria, optional: true
   has_many_attached :anexos
 
+  ARQUIVOS_PERMITIDOS = %w[application/pdf image/jpeg image/png image/webp image/gif
+    video/mp4 video/webm video/quicktime].freeze
+
   attr_accessor :atualizar_elenco
 
   validates :equipe_id, uniqueness: { scope: :evento_id }
@@ -33,9 +36,8 @@ class ParticipacaoEvento < ApplicationRecord
   def validar_anexos
     return unless attachment_changes.key?("anexos")
 
-    permitidos = %w[image/jpeg image/png image/webp image/gif video/mp4 video/webm video/quicktime]
-    if anexos.blobs.any? { |blob| !permitidos.include?(blob.content_type) || blob.byte_size > 50.megabytes }
-      errors.add(:anexos, "devem ser fotos ou vídeos de até 50 MB por arquivo")
+    if anexos.blobs.any? { |blob| !ARQUIVOS_PERMITIDOS.include?(blob.content_type) || blob.byte_size > 50.megabytes }
+      errors.add(:anexos, "devem ser PDFs, fotos ou vídeos de até 50 MB por arquivo")
     end
   end
 end
